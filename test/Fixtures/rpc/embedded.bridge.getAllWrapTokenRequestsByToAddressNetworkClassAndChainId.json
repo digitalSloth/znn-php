@@ -1,0 +1,61 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 4,
+    "list": [
+      {
+        "networkClass": 2,
+        "chainId": 1,
+        "id": "e3ed187a8f0594dbf73114b9ee5ce660f46ab4b99fac5edfdeef03d831b61ff2",
+        "toAddress": "0xbe090c3788bc0383165cf92283df919308901c87",
+        "tokenStandard": "zts17d6yr02kh0r9qr566p7tg6",
+        "tokenAddress": "0xdac866a3796f85cb84a914d98faec052e3b5596d",
+        "amount": "69648350815046",
+        "fee": "0",
+        "signature": "",
+        "creationMomentumHeight": 14260303,
+        "token": {
+          "name": "wZNN-wETH-LP-ETH",
+          "symbol": "ZNNETHLP",
+          "domain": "zenon.network",
+          "totalSupply": "17472365812353673",
+          "decimals": 18,
+          "owner": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+          "tokenStandard": "zts17d6yr02kh0r9qr566p7tg6",
+          "maxSupply": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "confirmationsToFinality": 0
+      },
+      {
+        "networkClass": 2,
+        "chainId": 1,
+        "id": "a538a8b9b1223838f2123eeb26ba2c07625f572abafd8b7f959a9bea6906f437",
+        "toAddress": "0xbe090c3788bc0383165cf92283df919308901c87",
+        "tokenStandard": "zts17d6yr02kh0r9qr566p7tg6",
+        "tokenAddress": "0xdac866a3796f85cb84a914d98faec052e3b5596d",
+        "amount": "97870170638424",
+        "fee": "0",
+        "signature": "u7/KI6OHjirH7BRb71sz2MWS1h7rfpA8C4SWbSxFX5A/QKTMoE+hXUXPM47FfmCkUA1SYaS0pvaWbqtmZeRLyQE=",
+        "creationMomentumHeight": 10745945,
+        "token": {
+          "name": "wZNN-wETH-LP-ETH",
+          "symbol": "ZNNETHLP",
+          "domain": "zenon.network",
+          "totalSupply": "17472365812353673",
+          "decimals": 18,
+          "owner": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+          "tokenStandard": "zts17d6yr02kh0r9qr566p7tg6",
+          "maxSupply": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "confirmationsToFinality": 0
+      }
+    ]
+  }
+}

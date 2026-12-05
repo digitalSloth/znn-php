@@ -1,0 +1,23 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 6,
+    "list": [
+      {
+        "id": "3dce423d7bc10d2409e598e33811c9c9e79eff178f94adc571aeef30e8bc9b1d",
+        "name": "Governance Contract",
+        "description": "The Fork Era II",
+        "activated": false,
+        "enforcementHeight": 0
+      },
+      {
+        "id": "6d2b1e6cb4025f2f45533f0fe22e9b7ce2014d91cc960471045fa64eee5a6ba3",
+        "name": "AcceleratorZ",
+        "description": "Acta non verba",
+        "activated": true,
+        "enforcementHeight": 1241273
+      }
+    ]
+  }
+}

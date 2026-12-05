@@ -2,8 +2,11 @@
 
 namespace DigitalSloth\ZnnPhp\Test\Unit;
 
+use DigitalSloth\ZnnPhp\Abi;
+use DigitalSloth\ZnnPhp\Model\Primitives\TokenStandard;
 use DigitalSloth\ZnnPhp\Test\TestCase;
 use DigitalSloth\ZnnPhp\Utilities;
+use DigitalSloth\ZnnPhp\Wallet\KeyPair;
 use phpseclib3\Math\BigInteger as BigNumber;
 
 class UtilitiesTest extends TestCase
@@ -241,5 +244,41 @@ class UtilitiesTest extends TestCase
 
         $bn = Utilities::toBn(new BigNumber(1));
         $this->assertEquals('1', $bn->toString());
+    }
+
+    public function testAddressFromPublicKey(): void
+    {
+        $this->assertSame(
+            'z1qq9n7fpaqd8lpcljandzmx4xtku9w4ftwyg0mq',
+            Utilities::addressFromPublicKey('881967d6529347a07f73ee2c5f0596b1b4bce44b828ac0a1fd77a0c3f1903559')
+        );
+    }
+
+    public function testVerifySignedMessage(): void
+    {
+        $keyPair = KeyPair::fromPrivateKey(hex2bin('f58cb2e1add0382c2004fa8e04895a65a3c755553e60187d697c2e5ab9df67ea'));
+        $publicKey = bin2hex($keyPair->getPublicKey());
+        $signature = bin2hex($keyPair->sign('hello'));
+
+        $this->assertTrue(Utilities::verifySignedMessage($publicKey, 'hello', $signature));
+        $this->assertFalse(Utilities::verifySignedMessage($publicKey, 'hellp', $signature));
+        $this->assertFalse(Utilities::verifySignedMessage($publicKey, 'hello', 'not hex'));
+    }
+
+    public function testZtsFromHashSurvivesParse(): void
+    {
+        $zts = Utilities::ztsFromHash(str_repeat('ab', 32));
+
+        $this->assertSame($zts, TokenStandard::parse($zts)->toString());
+    }
+
+    public function testGuessAbiMethodFindsSpork(): void
+    {
+        $fingerprint = hex2bin((new Abi\Contracts\Spork())->getMethodFingerprint('ActivateSpork'));
+
+        $this->assertSame(
+            ['contract' => 'Spork', 'method' => 'ActivateSpork'],
+            Utilities::guessAbiMethod($fingerprint)
+        );
     }
 }

@@ -2,50 +2,70 @@
 
 namespace DigitalSloth\ZnnPhp\Providers;
 
-use DigitalSloth\ZnnPhp\Exceptions\Exception;
+use DigitalSloth\ZnnPhp\Abi\Contracts\Swap as SwapContract;
+use DigitalSloth\ZnnPhp\Exceptions\ApiException;
+use DigitalSloth\ZnnPhp\Exceptions\HttpException;
+use DigitalSloth\ZnnPhp\Model\Embedded\SwapAssetEntry;
+use DigitalSloth\ZnnPhp\Model\Embedded\SwapAssetList;
+use DigitalSloth\ZnnPhp\Model\Embedded\SwapLegacyPillarList;
+use DigitalSloth\ZnnPhp\Model\Nom\AccountBlockTemplate;
+use DigitalSloth\ZnnPhp\Model\Primitives\Address;
+use DigitalSloth\ZnnPhp\Model\Primitives\Hash;
+use DigitalSloth\ZnnPhp\Model\Primitives\TokenStandard;
+use phpseclib3\Math\BigInteger;
 
-class Swap extends \DigitalSloth\ZnnPhp\Providers\ProviderBase
+class Swap extends ProviderBase
 {
     /**
      * This API call will return the amount of ZNN and QSR that have not been swapped yet.
      *
-     * @param string $idKey
-     * @return array
-     * @throws Exception
+     * @param Hash $keyIdHash
+     * @return SwapAssetEntry|null
+     * @throws HttpException|ApiException
      */
-    public function getAssetsByKeyIdHash(string $idKey): array
+    public function getAssetsByKeyIdHash(Hash $keyIdHash): ?SwapAssetEntry
     {
-        $this->makeRequest('embedded.swap.getAssetsByKeyIdHash', [$idKey])
-            ->processResponse();
+        $result = $this->request('embedded.swap.getAssetsByKeyIdHash', [$keyIdHash->toString()]);
 
-        return $this->result;
+        return $result === null ? null : SwapAssetEntry::fromJson($keyIdHash, $result);
     }
 
     /**
      * This API call will return for every keyId hash the amount of znn or qsr that can be swapped.
      *
-     * @return array
-     * @throws Exception
+     * @return SwapAssetList
+     * @throws HttpException|ApiException
      */
-    public function getAssets(): array
+    public function getAssets(): SwapAssetList
     {
-        $this->makeRequest('embedded.swap.getAssets', [])
-            ->processResponse();
-
-        return $this->result;
+        return SwapAssetList::fromJson($this->request('embedded.swap.getAssets'));
     }
 
     /**
      * This API call will return the number of legacy Pillars not swapped yet.
      *
-     * @return array
-     * @throws Exception
+     * @return SwapLegacyPillarList
+     * @throws HttpException|ApiException
      */
-    public function getLegacyPillars(): array
+    public function getLegacyPillars(): SwapLegacyPillarList
     {
-        $this->makeRequest('embedded.swap.getLegacyPillars', [])
-            ->processResponse();
+        return SwapLegacyPillarList::fromJson($this->request('embedded.swap.getLegacyPillars'));
+    }
 
-        return $this->result;
+    /**
+     * Builds the call that retrieves swapped legacy assets.
+     *
+     * @param string $pubKey
+     * @param string $signature
+     * @return AccountBlockTemplate
+     */
+    public function retrieveAssets(string $pubKey, string $signature): AccountBlockTemplate
+    {
+        return AccountBlockTemplate::callContract(
+            Address::parse(Address::SWAP),
+            TokenStandard::parse(TokenStandard::ZNN),
+            new BigInteger(0),
+            (new SwapContract())->encode('RetrieveAssets', [$pubKey, $signature]),
+        );
     }
 }

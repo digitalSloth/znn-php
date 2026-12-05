@@ -1,0 +1,35 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 2,
+    "list": [
+      {
+        "name": "TACO",
+        "symbol": "TACO",
+        "domain": "TACOS.PILLAR",
+        "totalSupply": "32100000000000000000",
+        "decimals": 8,
+        "owner": "z1qqd7hqaeq3c9ule8hkf4gmza862ek7dkcuglan",
+        "tokenStandard": "zts1qugkss9a9grt9fxxaeke6d",
+        "maxSupply": "32100000000000000000",
+        "isBurnable": true,
+        "isMintable": false,
+        "isUtility": false
+      },
+      {
+        "name": "TACOS",
+        "symbol": "TACOS",
+        "domain": "TACOS.PILLAR",
+        "totalSupply": "32100000000000000000",
+        "decimals": 8,
+        "owner": "z1qqd7hqaeq3c9ule8hkf4gmza862ek7dkcuglan",
+        "tokenStandard": "zts1gn8lvgs2t4cdyeg256t3gf",
+        "maxSupply": "32100000000000000000",
+        "isBurnable": true,
+        "isMintable": false,
+        "isUtility": false
+      }
+    ]
+  }
+}

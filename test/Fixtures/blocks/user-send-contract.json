@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "chainIdentifier": 1,
+  "blockType": 2,
+  "hash": "19098ca88c5380963ece6c4ba8cc63055f8b60eb4f8d22403dab9c1916593fc6",
+  "previousHash": "1a3fb7647451c9f8c2f4054cba999d54f17e47afc3fdd85e22dab0cddae1f599",
+  "height": 4501,
+  "momentumAcknowledged": {
+    "hash": "56dfc5d1ade5efe392aaaa60fedeaee9bebe1f7115a26a9b380cbff1c4bb97a6",
+    "height": 14370619
+  },
+  "address": "z1qpqn7uqlqyqeuf3z5sudvk2tgg2ghwa9pyq5ny",
+  "toAddress": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+  "amount": "0",
+  "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+  "fromBlockHash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "descendantBlocks": [],
+  "data": "IAk+pg==",
+  "fusedPlasma": 73500,
+  "difficulty": 0,
+  "nonce": "0000000000000000",
+  "basePlasma": 73500,
+  "usedPlasma": 73500,
+  "changesHash": "d0c6ad85a03878e3ef1ab7aa827b17b6b4bbf474b862baafb90eddd604c4526b",
+  "publicKey": "LbNpGLiwr9ZVAx5Rzbq/dMI7ijkSZf6nMI7Zlof8j0k=",
+  "signature": "BQfM3yhmAXhOim3FRQWAPiSPbECJWzbxqvGcdbne3Sdddr6dPsZoh8LdV8GyAZNNoMMAb5dgGJuzrPhIZRQKCQ==",
+  "token": null,
+  "confirmationDetail": {
+    "numConfirmations": 997,
+    "momentumHeight": 14370620,
+    "momentumHash": "e36308bede7075542a38f13c28d3593936e7cd0dc21a8270da002841e074ba31",
+    "momentumTimestamp": 1791442770
+  },
+  "pairedAccountBlock": {
+    "version": 1,
+    "chainIdentifier": 1,
+    "blockType": 5,
+    "hash": "7dacc333a9b9f97f39a1a26721cb3410e22ac7628a74a593bcc9432c3a919edc",
+    "previousHash": "8f6e26ec6862632f0fffd8808747d53494a0a8cf4f069de5ed8003984f748caf",
+    "height": 93974,
+    "momentumAcknowledged": {
+      "hash": "e36308bede7075542a38f13c28d3593936e7cd0dc21a8270da002841e074ba31",
+      "height": 14370620
+    },
+    "address": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+    "toAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+    "amount": "0",
+    "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+    "fromBlockHash": "19098ca88c5380963ece6c4ba8cc63055f8b60eb4f8d22403dab9c1916593fc6",
+    "descendantBlocks": [],
+    "data": "AAAAAAAAAAE=",
+    "fusedPlasma": 0,
+    "difficulty": 0,
+    "nonce": "0000000000000000",
+    "basePlasma": 0,
+    "usedPlasma": 0,
+    "changesHash": "7779aa4fb9d0d51779bdb34460cab7ead3ceae23bbb98e604d7d0110bb9e357c",
+    "publicKey": null,
+    "signature": null,
+    "token": null,
+    "confirmationDetail": {
+      "numConfirmations": 996,
+      "momentumHeight": 14370621,
+      "momentumHash": "900a394134459f209374b0b8888b4d2bb73868aad11376db4c05c98e20adfb3d",
+      "momentumTimestamp": 1791442780
+    },
+    "pairedAccountBlock": null
+  }
+}

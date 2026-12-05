@@ -2,57 +2,96 @@
 
 namespace DigitalSloth\ZnnPhp\Providers;
 
-use DigitalSloth\ZnnPhp\Exceptions\Exception;
+use DigitalSloth\ZnnPhp\Abi\Contracts\Plasma as PlasmaContract;
+use DigitalSloth\ZnnPhp\Exceptions\ApiException;
+use DigitalSloth\ZnnPhp\Exceptions\HttpException;
+use DigitalSloth\ZnnPhp\Model\Embedded\FusionEntryList;
+use DigitalSloth\ZnnPhp\Model\Embedded\GetRequiredPowParam;
+use DigitalSloth\ZnnPhp\Model\Embedded\GetRequiredPowResponse;
+use DigitalSloth\ZnnPhp\Model\Embedded\PlasmaInfo;
+use DigitalSloth\ZnnPhp\Model\Nom\AccountBlockTemplate;
+use DigitalSloth\ZnnPhp\Model\Primitives\Address;
+use DigitalSloth\ZnnPhp\Model\Primitives\Hash;
+use DigitalSloth\ZnnPhp\Model\Primitives\TokenStandard;
+use phpseclib3\Math\BigInteger;
 
-class Plasma extends \DigitalSloth\ZnnPhp\Providers\ProviderBase
+class Plasma extends ProviderBase
 {
     /**
      * This API call will return plasma information about an address.
      *
-     * @param string $address
-     * @return array
-     * @throws Exception
+     * @param Address $address
+     * @return PlasmaInfo
+     * @throws HttpException|ApiException
      */
-    public function get(string $address): array
+    public function get(Address $address): PlasmaInfo
     {
-        $this->makeRequest('embedded.plasma.get', [$address])
-            ->processResponse();
-
-        return $this->result;
+        return PlasmaInfo::fromJson($this->request('embedded.plasma.get', [$address->toString()]));
     }
 
     /**
      * This API call will return the list of all plasma fusion entries.
      *
-     * @param string $address
-     * @param int $page
-     * @param int $perPage
-     * @return array
-     * @throws Exception
+     * @param Address $address
+     * @param int $pageIndex
+     * @param int $pageSize
+     * @return FusionEntryList
+     * @throws HttpException|ApiException|\InvalidArgumentException
      */
-    public function getEntriesByAddress(string $address, int $page = 0, int $perPage = 100): array
+    public function getEntriesByAddress(Address $address, int $pageIndex = 0, int $pageSize = self::RPC_MAX_PAGE_SIZE): FusionEntryList
     {
-        $this->makeRequest('embedded.plasma.getEntriesByAddress', [$address, $page, $perPage])
-            ->processResponse();
+        $this->validateMin($pageIndex, 0, 'pageIndex');
+        $this->validateMax($pageSize, self::RPC_MAX_PAGE_SIZE, 'pageSize');
 
-        return $this->result;
+        return FusionEntryList::fromJson(
+            $this->request('embedded.plasma.getEntriesByAddress', [$address->toString(), $pageIndex, $pageSize])
+        );
     }
 
     /**
-     * This API call will return plasma information the specified address for a specified range of pages.
+     * This API call will return the plasma and difficulty required to publish an account block.
      *
-     * @param string $address
-     * @param int $blockType
-     * @param string $toAddress
-     * @param string $data
-     * @return array
-     * @throws Exception
+     * @param GetRequiredPowParam $param
+     * @return GetRequiredPowResponse
+     * @throws HttpException|ApiException
      */
-    public function getRequiredPoWForAccountBlock(string $address, int $blockType, string $toAddress, string $data): array
+    public function getRequiredPoWForAccountBlock(GetRequiredPowParam $param): GetRequiredPowResponse
     {
-        $this->makeRequest('embedded.plasma.getEntriesByAddress', [$address, $blockType, $toAddress, $data])
-            ->processResponse();
+        return GetRequiredPowResponse::fromJson(
+            $this->request('embedded.plasma.getRequiredPoWForAccountBlock', [$param->toJson()])
+        );
+    }
 
-        return $this->result;
+    /**
+     * Builds the call that fuses QSR into plasma for the beneficiary.
+     *
+     * @param Address $beneficiary
+     * @param BigInteger $amount
+     * @return AccountBlockTemplate
+     */
+    public function fuse(Address $beneficiary, BigInteger $amount): AccountBlockTemplate
+    {
+        return AccountBlockTemplate::callContract(
+            Address::parse(Address::PLASMA),
+            TokenStandard::parse(TokenStandard::QSR),
+            $amount,
+            (new PlasmaContract())->encode('Fuse', [$beneficiary->toString()]),
+        );
+    }
+
+    /**
+     * Builds the call that cancels a plasma fusion entry.
+     *
+     * @param Hash $id
+     * @return AccountBlockTemplate
+     */
+    public function cancel(Hash $id): AccountBlockTemplate
+    {
+        return AccountBlockTemplate::callContract(
+            Address::parse(Address::PLASMA),
+            TokenStandard::parse(TokenStandard::QSR),
+            new BigInteger(0),
+            (new PlasmaContract())->encode('CancelFuse', ['0x' . $id->toString()]),
+        );
     }
 }

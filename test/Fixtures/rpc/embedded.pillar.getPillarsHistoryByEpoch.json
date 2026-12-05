@@ -1,0 +1,27 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 97,
+    "list": [
+      {
+        "name": "0x3639.com",
+        "epoch": 1776,
+        "giveBlockRewardPercentage": 0,
+        "giveDelegateRewardPercentage": 0,
+        "producedBlockNum": 170,
+        "expectedBlockNum": 171,
+        "weight": "13688561565617"
+      },
+      {
+        "name": "12N11",
+        "epoch": 1776,
+        "giveBlockRewardPercentage": 66,
+        "giveDelegateRewardPercentage": 99,
+        "producedBlockNum": 174,
+        "expectedBlockNum": 174,
+        "weight": "10037559881722"
+      }
+    ]
+  }
+}

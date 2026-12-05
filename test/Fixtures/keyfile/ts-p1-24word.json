@@ -1,0 +1,18 @@
+{
+    "baseAddress": "z1qq9n7fpaqd8lpcljandzmx4xtku9w4ftwyg0mq",
+    "crypto": {
+        "argon2Params": {
+            "salt": "0x57e6bc5c4968a60341895420b950ee0a",
+            "timeCost": 1,
+            "memoryCost": 65536,
+            "hashLength": 32,
+            "parallelism": 1
+        },
+        "cipherData": "0xbc4889dc14ac8269d4a3a9d1e7ba0a91704547142f101682a2aab841a2f74af2cafdc408a38aa5b7ebefb84fd8b16413",
+        "cipherName": "aes-256-gcm",
+        "kdf": "argon2.IDKey",
+        "nonce": "0x0a09ddb133df38c00af98a69"
+    },
+    "timestamp": 1791458851,
+    "version": 1
+}

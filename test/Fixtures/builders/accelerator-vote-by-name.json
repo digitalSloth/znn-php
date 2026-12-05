@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "chainIdentifier": 1,
+  "blockType": 2,
+  "hash": "295fd43c5243ad527f43594dad6f46afeb98517cfe02d14b3760eef468474a88",
+  "previousHash": "0036148e966059c3c4833b8fc57a38b5be29e0bbb9e4ce8680afa966acfe6b80",
+  "height": 104,
+  "momentumAcknowledged": {
+    "hash": "dae86cb3360c4e985a138f263e2c43e25d1549cf0d7eb6c0e34063e0921651ff",
+    "height": 14335148
+  },
+  "address": "z1qzwjzth02t0xexfrnzgphjwpeut2pdaul44259",
+  "toAddress": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+  "amount": "0",
+  "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+  "fromBlockHash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "descendantBlocks": [],
+  "data": "XGwQZOt50O2n9XK0sc5wYwC1JZP/WXY5v0sE99HBTwU8+mCSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFMTJOMTEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "fusedPlasma": 52500,
+  "difficulty": 0,
+  "nonce": "0000000000000000",
+  "basePlasma": 52500,
+  "usedPlasma": 52500,
+  "changesHash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "publicKey": "r05xvh/brHbbMpSOxBfHT5id9yQC3QowZ1vcjTNlDAM=",
+  "signature": "nAWyAn329vOGRe/ZNPo9aXe6rOSN0Fl6+4/ZxWilBKTpv6ERFYJ5Cqzq08DK70zQnlrIpubqRGRV/NTDBKlqCQ==",
+  "token": {
+    "name": "ZNN",
+    "symbol": "ZNN",
+    "domain": "zenon.network",
+    "totalSupply": "1381739592899185",
+    "decimals": 8,
+    "owner": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+    "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+    "maxSupply": "9007199254740991",
+    "isBurnable": true,
+    "isMintable": true,
+    "isUtility": true
+  },
+  "confirmationDetail": {
+    "numConfirmations": 37730,
+    "momentumHeight": 14335149,
+    "momentumHash": "cff3585ff2c9e6fc5929834bdaa5cc482e0f76d0c304b9a34ad63b480c95a57b",
+    "momentumTimestamp": 1791035650
+  },
+  "pairedAccountBlock": {
+    "version": 1,
+    "chainIdentifier": 1,
+    "blockType": 5,
+    "hash": "f57016187eafb2960d62674fa92f53c4f4d6a495179df03215b06b7097c112e0",
+    "previousHash": "1ddef974ef9358081498d64cbb5e8221270fcf645d5a05b1eb51ad2fcea89637",
+    "height": 93815,
+    "momentumAcknowledged": {
+      "hash": "cff3585ff2c9e6fc5929834bdaa5cc482e0f76d0c304b9a34ad63b480c95a57b",
+      "height": 14335149
+    },
+    "address": "z1qxemdeddedxaccelerat0rxxxxxxxxxxp4tk22",
+    "toAddress": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+    "amount": "0",
+    "tokenStandard": "zts1qqqqqqqqqqqqqqqqtq587y",
+    "fromBlockHash": "295fd43c5243ad527f43594dad6f46afeb98517cfe02d14b3760eef468474a88",
+    "descendantBlocks": [],
+    "data": "AAAAAAAAAAE=",
+    "fusedPlasma": 0,
+    "difficulty": 0,
+    "nonce": "0000000000000000",
+    "basePlasma": 0,
+    "usedPlasma": 0,
+    "changesHash": "e3fcbd85dc22b9bcce9abc4ea96c6878536fbf40890cd8ba1c7b6e9dc0db1a5f",
+    "publicKey": null,
+    "signature": null,
+    "token": null,
+    "confirmationDetail": {
+      "numConfirmations": 37729,
+      "momentumHeight": 14335150,
+      "momentumHash": "cb13c9f2aad11a66392b829bd8937a043d6bf782fd0aeeef0cf2ecea8777daaf",
+      "momentumTimestamp": 1791035660
+    },
+    "pairedAccountBlock": null
+  }
+}

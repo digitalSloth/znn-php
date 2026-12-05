@@ -17,11 +17,7 @@ class IntegerFormatter implements FormatterInterface
         }
         $bn = Utilities::toBn($value);
         $bnHex = $bn->toHex(Utilities::isNegative($value));
-        $padded = mb_substr($bnHex, 0, 1);
-
-        if ($padded !== 'f') {
-            $padded = '0';
-        }
+        $padded = Utilities::isNegative($value) ? 'f' : '0';
 
         return implode('', array_fill(0, $digit-mb_strlen($bnHex), $padded)) . $bnHex;
     }

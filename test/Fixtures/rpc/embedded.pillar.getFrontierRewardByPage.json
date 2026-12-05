@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 1778,
+    "list": [
+      {
+        "epoch": 1777,
+        "znnAmount": "1263250000",
+        "qsrAmount": "0"
+      },
+      {
+        "epoch": 1776,
+        "znnAmount": "1325250000",
+        "qsrAmount": "0"
+      }
+    ]
+  }
+}

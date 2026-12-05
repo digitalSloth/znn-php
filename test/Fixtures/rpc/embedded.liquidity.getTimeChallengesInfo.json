@@ -1,0 +1,24 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 3,
+    "list": [
+      {
+        "MethodName": "NominateGuardians",
+        "ParamsHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "ChallengeStartHeight": 4348822
+      },
+      {
+        "MethodName": "SetTokenTuple",
+        "ParamsHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "ChallengeStartHeight": 4393510
+      },
+      {
+        "MethodName": "SetAdditionalReward",
+        "ParamsHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "ChallengeStartHeight": 5419840
+      }
+    ]
+  }
+}

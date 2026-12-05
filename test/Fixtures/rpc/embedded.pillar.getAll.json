@@ -1,0 +1,45 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 97,
+    "list": [
+      {
+        "name": "DeeZNNutz.com",
+        "rank": 0,
+        "type": 2,
+        "ownerAddress": "z1qrztagl9rukq3ltdflnvg4zrvpfp84mydfejk9",
+        "producerAddress": "z1qr9dd6qmzwr8sazns24lna8zz5e8208nqq2hcx",
+        "withdrawAddress": "z1qrztagl9rukq3ltdflnvg4zrvpfp84mydfejk9",
+        "isRevocable": false,
+        "revokeCooldown": 5538930,
+        "revokeTimestamp": 0,
+        "giveMomentumRewardPercentage": 69,
+        "giveDelegateRewardPercentage": 100,
+        "currentStats": {
+          "producedMomentums": 189,
+          "expectedMomentums": 191
+        },
+        "weight": "38236038287654"
+      },
+      {
+        "name": "SultanOfStaking",
+        "rank": 1,
+        "type": 1,
+        "ownerAddress": "z1qzlaadsmar8pm0rdfwkctvxc8n2g5gaadxvmqj",
+        "producerAddress": "z1qrjdhy65zds69a96xlhheu4sy689k34x4hpse0",
+        "withdrawAddress": "z1qqwttth8sj5fchuqyr0ctum63hax2rqfyswk8y",
+        "isRevocable": false,
+        "revokeCooldown": 1209860,
+        "revokeTimestamp": 0,
+        "giveMomentumRewardPercentage": 69,
+        "giveDelegateRewardPercentage": 99,
+        "currentStats": {
+          "producedMomentums": 156,
+          "expectedMomentums": 157
+        },
+        "weight": "33240204731098"
+      }
+    ]
+  }
+}

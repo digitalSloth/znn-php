@@ -1,0 +1,11 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "windowSize": 55,
+    "keyGenThreshold": 12,
+    "confirmationsToFinality": 90,
+    "estimatedMomentumTime": 10,
+    "allowKeyGenHeight": 13259840
+  }
+}

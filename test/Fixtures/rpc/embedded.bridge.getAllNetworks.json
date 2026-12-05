@@ -1,0 +1,82 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 2,
+    "list": [
+      {
+        "networkClass": 2,
+        "chainId": 1,
+        "name": "Ethereum",
+        "contractAddress": "0xa98706106f7710d743186031be2245f33acea106",
+        "metadata": "{}",
+        "tokenPairs": [
+          {
+            "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+            "tokenAddress": "0xb2e96a63479c2edd2fd62b382c89d5ca79f572d3",
+            "bridgeable": true,
+            "redeemable": true,
+            "owned": false,
+            "minAmount": "100000000",
+            "feePercentage": 300,
+            "redeemDelay": 90,
+            "metadata": "{}"
+          },
+          {
+            "tokenStandard": "zts17d6yr02kh0r9qr566p7tg6",
+            "tokenAddress": "0xdac866a3796f85cb84a914d98faec052e3b5596d",
+            "bridgeable": true,
+            "redeemable": true,
+            "owned": true,
+            "minAmount": "1",
+            "feePercentage": 0,
+            "redeemDelay": 90,
+            "metadata": "{}"
+          },
+          {
+            "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
+            "tokenAddress": "0x96546afe4a21515a3a30cd3fd64a70eb478dc174",
+            "bridgeable": true,
+            "redeemable": true,
+            "owned": false,
+            "minAmount": "100000000",
+            "feePercentage": 300,
+            "redeemDelay": 90,
+            "metadata": "{}"
+          }
+        ]
+      },
+      {
+        "networkClass": 2,
+        "chainId": 56,
+        "name": "BNB Chain",
+        "contractAddress": "0x7293e3ff2f1b5a1e1222a427166e8e83605beccf",
+        "metadata": "{}",
+        "tokenPairs": [
+          {
+            "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+            "tokenAddress": "0xce20573c4b96883257319b706c06b7e1cb80f2d8",
+            "bridgeable": true,
+            "redeemable": true,
+            "owned": false,
+            "minAmount": "100000000",
+            "feePercentage": 300,
+            "redeemDelay": 90,
+            "metadata": "{}"
+          },
+          {
+            "tokenStandard": "zts1c49c5v3nxyp2apgzq0eyps",
+            "tokenAddress": "0x552109b7c09e3e0e875a4003daeeba3950e8c21f",
+            "bridgeable": true,
+            "redeemable": true,
+            "owned": true,
+            "minAmount": "1",
+            "feePercentage": 0,
+            "redeemDelay": 90,
+            "metadata": "{}"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "list": [
+      {
+        "version": 1,
+        "chainIdentifier": 1,
+        "hash": "9e204601d1b7b1427fe12bc82622e610d8a6ad43c40abf020eb66e538bb8eeb0",
+        "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "height": 1,
+        "timestamp": 1637755200,
+        "data": "MDAwMDAwMDAwMDAwMDAwMDAwMDA0ZGQwNDA1OTU1NDBkNDNjZThmZjU5NDZlZWFhNDAzZmIxM2QwZTU4MmQ4ZiNXZSBhcmUgYWxsIFNhdG9zaGkjRG9uJ3QgdHJ1c3QuIFZlcmlmeQ==",
+        "content": [
+          {
+            "address": "z1qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsggv2f",
+            "hash": "ecd07174d49fcdbf7d36b22d0024d2098caf2482c08d35272f925d3129de466c",
+            "height": 1
+          },
+          {
+            "address": "z1qqqq9uqcfxnvjsthd2vwdpnrnearsfzxqn7d54",
+            "hash": "f2a7d4659dea81d2a35d39df823e7b6061b7d5ffa2e8ecede880b174444ac5d9",
+            "height": 1
+          },
+          {
+            "address": "z1qqqqdu2juwxfar0t2gp577lr0utaxjrgsf5afh",
+            "hash": "2dca035ab285af655f4bf1d8d127eb9de565f0c222fa2c0ff6d57f8f08e677ef",
+            "height": 1
+          }
+        ],
+        "changesHash": "fe37ddbea9fc05b16cd91e8b50d6aa74c1754f00f3339c3512717fe92fdb3d78",
+        "publicKey": null,
+        "signature": null,
+        "producer": "z1qznll3hchu0dwej3c9r4dgrp6e30tq8l7qv2em"
+      }
+    ],
+    "count": 14372231
+  }
+}

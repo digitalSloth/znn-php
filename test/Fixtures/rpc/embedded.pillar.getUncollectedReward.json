@@ -1,0 +1,9 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "address": "z1qrztagl9rukq3ltdflnvg4zrvpfp84mydfejk9",
+    "znnAmount": "13275750000",
+    "qsrAmount": "0"
+  }
+}

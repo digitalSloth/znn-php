@@ -1,0 +1,31 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "totalAmount": "286904809272204",
+    "totalWeightedAmount": "3442857711266448",
+    "count": 2,
+    "list": [
+      {
+        "amount": "273838005008395",
+        "tokenStandard": "zts17d6yr02kh0r9qr566p7tg6",
+        "weightedAmount": "3286056060100740",
+        "startTime": 1757620350,
+        "revokeTime": 0,
+        "expirationTime": 1788724350,
+        "stakeAddress": "z1qzdaaacqdpp0sukztstumfd2lcalpuv34a8u2t",
+        "id": "84492359584cf0d4e875f9f5a6b7bdb5180298f0af06f23e3d2e35236bafdd2d"
+      },
+      {
+        "amount": "13066804263809",
+        "tokenStandard": "zts17d6yr02kh0r9qr566p7tg6",
+        "weightedAmount": "156801651165708",
+        "startTime": 1785321970,
+        "revokeTime": 0,
+        "expirationTime": 1816425970,
+        "stakeAddress": "z1qzdaaacqdpp0sukztstumfd2lcalpuv34a8u2t",
+        "id": "fc908632298b61b5d343f8c4009fcda14d2c07c69d43927b442a01c9fc095670"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "state": 2,
+    "currentHeight": 14372192,
+    "targetHeight": 14372192
+  }
+}

@@ -3,38 +3,53 @@
 namespace DigitalSloth\ZnnPhp\Wallet;
 
 use DigitalSloth\ZnnPhp\Model\Primitives\Address;
-use DigitalSloth\ZnnPhp\Utilities;
-use Elliptic\EdDSA;
-use function BitWasp\Bech32\convertBits;
+use InvalidArgumentException;
+use SodiumException;
 
-class KeyPair
+final class KeyPair
 {
-    public string $publicKey;
-    public Address $address;
+    private string $secretKey;
+    private string $publicKey;
+    private Address $address;
 
-    public function __construct(
-        protected string $privateKey
-    ) {
-        $ec = new EdDSA('ed25519');
-        $this->publicKey = $ec->keyFromSecret($this->privateKey)->getPublic('hex');
+    public function __construct(#[\SensitiveParameter] string $privateKey)
+    {
+        if (strlen($privateKey) !== 32) {
+            throw new InvalidArgumentException('invalid private key length ' . strlen($privateKey) . '; should be 32 bytes');
+        }
 
-        $data = Utilities::sha3(hex2bin($this->publicKey));
-        $data = [0, ...Utilities::toBytesArray($data)];
-        $digest = array_slice($data, 0, 20);
-        $core = convertBits($digest, count($digest), 8, 5);
-
-        $this->address = new Address($core);
+        $keyPair = sodium_crypto_sign_seed_keypair($privateKey);
+        $this->secretKey = sodium_crypto_sign_secretkey($keyPair);
+        $this->publicKey = sodium_crypto_sign_publickey($keyPair);
+        $this->address = Address::fromPublicKey($this->publicKey);
     }
 
-    public static function fromPrivateKey(string $privateKey): KeyPair
+    public static function fromPrivateKey(#[\SensitiveParameter] string $privateKey): self
     {
-        return new KeyPair($privateKey);
+        return new self($privateKey);
     }
 
-    public function sign(mixed $data): EdDSA\Signature
+    public function getPublicKey(): string
     {
-        //TODO - needs testing
-        $ec = new EdDSA('ed25519');
-        return $ec->sign($data->core, $this->privateKey);
+        return $this->publicKey;
+    }
+
+    public function getAddress(): Address
+    {
+        return $this->address;
+    }
+
+    public function sign(string $message): string
+    {
+        return sodium_crypto_sign_detached($message, $this->secretKey);
+    }
+
+    public function verify(string $signature, string $message): bool
+    {
+        try {
+            return sodium_crypto_sign_verify_detached($signature, $message, $this->publicKey);
+        } catch (SodiumException) {
+            return false;
+        }
     }
 }

@@ -1,0 +1,9 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "currentPlasma": 504000,
+    "maxPlasma": 504000,
+    "qsrAmount": "24000000000"
+  }
+}

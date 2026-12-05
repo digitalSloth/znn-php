@@ -1,0 +1,21 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": [
+    {
+      "id": "f86c185058d7ed83bc959b57db335f7b3b5f4ed752293a5e7714654a74a82260",
+      "name": "DeeZNNutz.com",
+      "vote": 0
+    },
+    {
+      "id": "a331c580fdcfc2b985ce7900250ad72a0d787e1e078ad0d8b79ec9a21a2d5571",
+      "name": "DeeZNNutz.com",
+      "vote": 0
+    },
+    {
+      "id": "d53b639ead38c38336232c40199b1f77927bcd338d853a6b5c67b962d27d2319",
+      "name": "DeeZNNutz.com",
+      "vote": 1
+    }
+  ]
+}

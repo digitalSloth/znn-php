@@ -1,0 +1,9 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "keyIdHash": "00218c7ccd0935c0a5eee11c8e1f8d276b7d1d72b8cb67974fb206155a75a8c8",
+    "znn": "0",
+    "qsr": "0"
+  }
+}

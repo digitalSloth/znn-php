@@ -1,0 +1,32 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "registrationMomentumHeight": 4543372,
+    "networkClass": 2,
+    "chainId": 1,
+    "transactionHash": "00149ed5a387f0d8abdb21bd20e334d6d3b046fca08081925f8e34fa3c13534d",
+    "logIndex": 74,
+    "toAddress": "z1qr9vtwsfr2n0nsxl2nfh6l5esqjh2wfj85cfq9",
+    "tokenAddress": "0xb2e96a63479c2edd2fd62b382c89d5ca79f572d3",
+    "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+    "amount": "485000000",
+    "signature": "QPQwxC20ItxXJySGrR+PJMEvv3YbeOaD5tpSAxMAigdtnTT/WBx6HlCTxExmmFcVZGtH/misEDRIQ9QyREVqQQA=",
+    "redeemed": 1,
+    "revoked": 0,
+    "token": {
+      "name": "ZNN",
+      "symbol": "ZNN",
+      "domain": "zenon.network",
+      "totalSupply": "1381715622680324",
+      "decimals": 8,
+      "owner": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+      "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+      "maxSupply": "9007199254740991",
+      "isBurnable": true,
+      "isMintable": true,
+      "isUtility": true
+    },
+    "redeemableIn": 0
+  }
+}

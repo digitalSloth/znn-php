@@ -2,166 +2,195 @@
 
 namespace DigitalSloth\ZnnPhp\Providers;
 
-use DigitalSloth\ZnnPhp\Exceptions\Exception;
+use DigitalSloth\ZnnPhp\Exceptions\ApiException;
+use DigitalSloth\ZnnPhp\Exceptions\HttpException;
+use DigitalSloth\ZnnPhp\Model\Nom\AccountBlock;
+use DigitalSloth\ZnnPhp\Model\Nom\AccountBlockList;
+use DigitalSloth\ZnnPhp\Model\Nom\AccountBlockTemplate;
+use DigitalSloth\ZnnPhp\Model\Nom\AccountInfo;
+use DigitalSloth\ZnnPhp\Model\Nom\DetailedMomentumList;
+use DigitalSloth\ZnnPhp\Model\Nom\Momentum;
+use DigitalSloth\ZnnPhp\Model\Nom\MomentumList;
+use DigitalSloth\ZnnPhp\Model\Primitives\Address;
+use DigitalSloth\ZnnPhp\Model\Primitives\Hash;
 
-class Ledger extends \DigitalSloth\ZnnPhp\Providers\ProviderBase
+class Ledger extends ProviderBase
 {
     /**
-     * This API call will return a list of all ZTS tokens.
+     * This API call will publish a signed account block to the node.
      *
-     * @param string $address
-     * @return array
-     * @throws Exception
+     * @param AccountBlockTemplate $block
+     * @return AccountBlockTemplate
+     * @throws HttpException|ApiException
      */
-    public function getFrontierAccountBlock(string $address): array
+    public function publishRawTransaction(AccountBlockTemplate $block): AccountBlockTemplate
     {
-        $this->makeRequest('ledger.getFrontierAccountBlock', [$address])
-            ->processResponse();
+        $method = 'ledger.publishRawTransaction';
+        $params = [$block->toJson()];
+        $result = $this->request($method, $params);
 
-        return $this->result;
+        if ($result !== null) {
+            throw new ApiException('error publishing transaction: ' . json_encode($result), 0, $method, $params, $result);
+        }
+
+        return $block;
     }
 
     /**
      * This API call will return a list of all account blocks sent to this address that have not been included into a momentum so far.
      *
-     * @param string $address
-     * @param int $page
-     * @param int $perPage
-     * @return array
-     * @throws Exception
+     * @param Address $address
+     * @param int $pageIndex
+     * @param int $pageSize
+     * @return AccountBlockList
+     * @throws HttpException|ApiException|\InvalidArgumentException
      */
-    public function getUnconfirmedBlocksByAddress(string $address, int $page = 0, int $perPage = 100): array
+    public function getUnconfirmedBlocksByAddress(Address $address, int $pageIndex = 0, int $pageSize = self::MEMORY_POOL_PAGE_SIZE): AccountBlockList
     {
-        $this->makeRequest('ledger.getUnconfirmedBlocksByAddress', [$address, $page, $perPage])
-            ->processResponse();
+        $this->validateMin($pageIndex, 0, 'pageIndex');
+        $this->validateMax($pageSize, self::MEMORY_POOL_PAGE_SIZE, 'pageSize');
 
-        return $this->result;
+        return AccountBlockList::fromJson(
+            $this->request('ledger.getUnconfirmedBlocksByAddress', [$address->toString(), $pageIndex, $pageSize])
+        );
     }
 
     /**
      * This API call will return a list of all account blocks sent to this address that currently don't have a corresponding receive account block
      *
-     * @param string $address
-     * @param int $page
-     * @param int $perPage
-     * @return array
-     * @throws Exception
+     * @param Address $address
+     * @param int $pageIndex
+     * @param int $pageSize
+     * @return AccountBlockList
+     * @throws HttpException|ApiException|\InvalidArgumentException
      */
-    public function getUnreceivedBlocksByAddress(string $address, int $page = 0, int $perPage = 5): array
+    public function getUnreceivedBlocksByAddress(Address $address, int $pageIndex = 0, int $pageSize = self::MEMORY_POOL_PAGE_SIZE): AccountBlockList
     {
-        $this->makeRequest('ledger.getUnreceivedBlocksByAddress', [$address, $page, $perPage])
-            ->processResponse();
+        $this->validateMin($pageIndex, 0, 'pageIndex');
+        $this->validateMax($pageSize, self::MEMORY_POOL_PAGE_SIZE, 'pageSize');
 
-        return $this->result;
+        return AccountBlockList::fromJson(
+            $this->request('ledger.getUnreceivedBlocksByAddress', [$address->toString(), $pageIndex, $pageSize])
+        );
+    }
+
+    /**
+     * This API call will return the latest account block of the account-chain with the specified address.
+     *
+     * @param Address $address
+     * @return AccountBlock|null
+     * @throws HttpException|ApiException
+     */
+    public function getFrontierAccountBlock(Address $address): ?AccountBlock
+    {
+        $result = $this->request('ledger.getFrontierAccountBlock', [$address->toString()]);
+
+        return $result === null ? null : AccountBlock::fromJson($result);
     }
 
     /**
      * This API call will return information about the account block with the specified hash.
      *
-     * @param string $hash
-     * @return array
-     * @throws Exception
+     * @param Hash $hash
+     * @return AccountBlock|null
+     * @throws HttpException|ApiException
      */
-    public function getAccountBlockByHash(string $hash): array
+    public function getAccountBlockByHash(Hash $hash): ?AccountBlock
     {
-        $this->makeRequest('ledger.getAccountBlockByHash', [$hash])
-            ->processResponse();
+        $result = $this->request('ledger.getAccountBlockByHash', [$hash->toString()]);
 
-        return $this->result;
+        return $result === null ? null : AccountBlock::fromJson($result);
     }
 
     /**
      * This API call will return a list of account blocks for the account-chain with the specified address.
      *
-     * @param string $address
+     * @param Address $address
      * @param int $height
      * @param int $count
-     * @return array
-     * @throws Exception
+     * @return AccountBlockList
+     * @throws HttpException|ApiException|\InvalidArgumentException
      */
-    public function getAccountBlocksByHeight(string $address, int $height =  25, int $count = 5): array
+    public function getAccountBlocksByHeight(Address $address, int $height = 1, int $count = self::RPC_MAX_PAGE_SIZE): AccountBlockList
     {
-        $this->makeRequest('ledger.getAccountBlocksByHeight', [$address, $height, $count])
-            ->processResponse();
+        $this->validateMin($height, 1, 'height');
+        $this->validateMax($count, self::RPC_MAX_PAGE_SIZE, 'count');
 
-        return $this->result;
+        return AccountBlockList::fromJson(
+            $this->request('ledger.getAccountBlocksByHeight', [$address->toString(), $height, $count])
+        );
     }
 
     /**
      * This API call will return a list of account blocks for the account-chain with the specified address for a specified range of pages.
      *
-     * @param string $address
-     * @param int $page
-     * @param int $perPage
-     * @return array
-     * @throws Exception
+     * @param Address $address
+     * @param int $pageIndex
+     * @param int $pageSize
+     * @return AccountBlockList
+     * @throws HttpException|ApiException|\InvalidArgumentException
      */
-    public function getAccountBlocksByPage(string $address, int $page =  0, int $perPage = 5): array
+    public function getAccountBlocksByPage(Address $address, int $pageIndex = 0, int $pageSize = self::RPC_MAX_PAGE_SIZE): AccountBlockList
     {
-        $this->makeRequest('ledger.getAccountBlocksByPage', [$address, $page, $perPage])
-            ->processResponse();
+        $this->validateMin($pageIndex, 0, 'pageIndex');
+        $this->validateMax($pageSize, self::RPC_MAX_PAGE_SIZE, 'pageSize');
 
-        return $this->result;
+        return AccountBlockList::fromJson(
+            $this->request('ledger.getAccountBlocksByPage', [$address->toString(), $pageIndex, $pageSize])
+        );
+    }
+
+    /**
+     * This API call will return information about the account-chain of the specified address.
+     *
+     * @param Address $address
+     * @return AccountInfo|null
+     * @throws HttpException|ApiException
+     */
+    public function getAccountInfoByAddress(Address $address): ?AccountInfo
+    {
+        $result = $this->request('ledger.getAccountInfoByAddress', [$address->toString()]);
+
+        return $result === null ? null : AccountInfo::fromJson($result);
     }
 
     /**
      * This API call will return the latest momentum.
      *
-     * @return array
-     * @throws Exception
+     * @return Momentum
+     * @throws HttpException|ApiException
      */
-    public function getFrontierMomentum(): array
+    public function getFrontierMomentum(): Momentum
     {
-        $this->makeRequest('ledger.getFrontierMomentum', [])
-            ->processResponse();
-
-        return $this->result;
+        return Momentum::fromJson($this->request('ledger.getFrontierMomentum'));
     }
 
     /**
      * This API call will return the momentum for the period before the specified time.
      *
      * @param int $time
-     * @return array
-     * @throws Exception
+     * @return Momentum|null
+     * @throws HttpException|ApiException
      */
-    public function getMomentumBeforeTime(int $time): array
+    public function getMomentumBeforeTime(int $time): ?Momentum
     {
-        $this->makeRequest('ledger.getMomentumBeforeTime', [$time])
-            ->processResponse();
+        $result = $this->request('ledger.getMomentumBeforeTime', [$time]);
 
-        return $this->result;
-    }
-
-    /**
-     * This API call will return momentums by page.
-     *
-     * @param int $page
-     * @param int $perPage
-     * @return array
-     * @throws Exception
-     */
-    public function getMomentumsByPage(int $page =  0, int $perPage = 5): array
-    {
-        $this->makeRequest('ledger.getMomentumsByPage', [$page, $perPage])
-            ->processResponse();
-
-        return $this->result;
+        return $result === null ? null : Momentum::fromJson($result);
     }
 
     /**
      * This API call will return the momentum with the specified hash.
      *
-     * @param string $hash
-     * @return array
-     * @throws Exception
+     * @param Hash $hash
+     * @return Momentum|null
+     * @throws HttpException|ApiException
      */
-    public function getMomentumByHash(string $hash): array
+    public function getMomentumByHash(Hash $hash): ?Momentum
     {
-        $this->makeRequest('ledger.getMomentumByHash', [$hash])
-            ->processResponse();
+        $result = $this->request('ledger.getMomentumByHash', [$hash->toString()]);
 
-        return $this->result;
+        return $result === null ? null : Momentum::fromJson($result);
     }
 
     /**
@@ -169,15 +198,31 @@ class Ledger extends \DigitalSloth\ZnnPhp\Providers\ProviderBase
      *
      * @param int $height
      * @param int $count
-     * @return array
-     * @throws Exception
+     * @return MomentumList
+     * @throws HttpException|ApiException|\InvalidArgumentException
      */
-    public function getMomentumsByHeight(int $height = 1, int $count = 100): array
+    public function getMomentumsByHeight(int $height, int $count = self::RPC_MAX_PAGE_SIZE): MomentumList
     {
-        $this->makeRequest('ledger.getMomentumsByHeight', [$height, $count])
-            ->processResponse();
+        $this->validateMin($height, 1, 'height');
+        $this->validateMax($count, self::RPC_MAX_PAGE_SIZE, 'count');
 
-        return $this->result;
+        return MomentumList::fromJson($this->request('ledger.getMomentumsByHeight', [$height, $count]));
+    }
+
+    /**
+     * This API call will return momentums by page.
+     *
+     * @param int $pageIndex
+     * @param int $pageSize
+     * @return MomentumList
+     * @throws HttpException|ApiException|\InvalidArgumentException
+     */
+    public function getMomentumsByPage(int $pageIndex = 0, int $pageSize = self::RPC_MAX_PAGE_SIZE): MomentumList
+    {
+        $this->validateMin($pageIndex, 0, 'pageIndex');
+        $this->validateMax($pageSize, self::RPC_MAX_PAGE_SIZE, 'pageSize');
+
+        return MomentumList::fromJson($this->request('ledger.getMomentumsByPage', [$pageIndex, $pageSize]));
     }
 
     /**
@@ -185,29 +230,16 @@ class Ledger extends \DigitalSloth\ZnnPhp\Providers\ProviderBase
      *
      * @param int $height
      * @param int $count
-     * @return array
-     * @throws Exception
+     * @return DetailedMomentumList|null
+     * @throws HttpException|ApiException|\InvalidArgumentException
      */
-    public function getDetailedMomentumsByHeight(int $height = 1, int $count = 100): array
+    public function getDetailedMomentumsByHeight(int $height = 1, int $count = self::RPC_MAX_PAGE_SIZE): ?DetailedMomentumList
     {
-        $this->makeRequest('ledger.getDetailedMomentumsByHeight', [$height, $count])
-            ->processResponse();
+        $this->validateMin($height, 1, 'height');
+        $this->validateMax($count, self::RPC_MAX_PAGE_SIZE, 'count');
 
-        return $this->result;
-    }
+        $result = $this->request('ledger.getDetailedMomentumsByHeight', [$height, $count]);
 
-    /**
-     * This API call will return information about the account-chain of the specified address.
-     *
-     * @param string $address
-     * @return array
-     * @throws Exception
-     */
-    public function getAccountInfoByAddress(string $address): array
-    {
-        $this->makeRequest('ledger.getAccountInfoByAddress', [$address])
-            ->processResponse();
-
-        return $this->result;
+        return $result === null ? null : DetailedMomentumList::fromJson($result);
     }
 }

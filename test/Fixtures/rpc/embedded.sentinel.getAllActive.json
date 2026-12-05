@@ -1,0 +1,23 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 227,
+    "list": [
+      {
+        "owner": "z1qqzznwjskxekv9u5gy0hcxt67fnd6ulsh20c4h",
+        "registrationTimestamp": 1688554440,
+        "isRevocable": false,
+        "revokeCooldown": 514680,
+        "active": true
+      },
+      {
+        "owner": "z1qqzstvtfr407fy25622zh6a2kplsd2vzu4c5hz",
+        "registrationTimestamp": 1643218940,
+        "isRevocable": false,
+        "revokeCooldown": 1835180,
+        "active": true
+      }
+    ]
+  }
+}

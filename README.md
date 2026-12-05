@@ -1,62 +1,56 @@
 # znn-php
 
-The ZNN-PHP package allows you to read the JSON-RPC endpoints of the [zenon.network](https://zenon.community/) as described [here](https://github.com/zenon-network/znn-wiki/blob/master/api.md). It also provides methods for working with the ABI data.
+A PHP SDK for the [Zenon Network](https://zenon.community/) that mirrors the [TypeScript SDK](https://github.com/digitalSloth/znn-typescript-sdk): typed JSON-RPC access, wallets, keyfiles, offline block building and signing, and embedded-contract call builders.
 
-- [X] RPC Endpoints
-- [X] ABI Decoding
-- [X] ABI Encoding
-- [ ] Wallet & Keyfile support
-- [ ] Unit tests
+## Features
 
-Wallet and keyfile support is still a work in progress. PRs are welcome :)
+- Typed JSON-RPC client for every ledger, stats, and embedded-contract method.
+- Exceptions on every failure. No method returns a status envelope.
+- Wallets: BIP39 mnemonic, key derivation, and libsodium Ed25519 keys.
+- TS-compatible keyfiles.
+- Offline block building, hashing, signing, and proof of work.
+- 68 embedded-contract builders.
+- ABI encoding and decoding.
+- An offline unit-test suite.
 
-## Requirements
+WebSocket subscriptions are not supported. See [Polling instead of subscriptions](./docs/examples.md#polling-instead-of-subscriptions).
 
-PHP 8.2 and later.
+## Installation
 
 ```
 composer require digitalsloth/znn-php
 ```
 
-## Usage
+## Quick start
 
-### RPC Setup
- - **Node Url** - By default, it will try and connect to a local node `127.0.0.1:35997` but you can pass in any public node URL. 
- - **Throw Errors** - You can choose to throw errors or not, defaults to `false`
-
-Create a new instance of `$znn` calling the provider and method you want. All `accelerator`, `pillar`, `plasma`, `sentinel`, `stake`, `swap` , `token`, `ledger` and `stats` endpoints listed [here](https://github.com/zenon-network/znn-wiki/blob/master/api.md#embedded-smart-contracts) can be reached through the `$znn` instance.
 ```php
-// config
-$nodeUrl = 'https://node.zenonhub.io:35997';
-$throwErrors = true;
+$znn = new \DigitalSloth\ZnnPhp\Zenon('https://node.zenonhub.io:35997');
 
-// zenon client
-$znn = new \DigitalSloth\ZnnPhp\Zenon($nodeUrl, $throwErrors);
+$pillars = $znn->pillar->getAll(0, 10);
 
-// load all pillars
-$result = $znn->pillar->getAll();
-
-if (! $result['status']) {
-    die('Error loading data');
-}
-
-echo $result['data']->count;
-
-foreach ($result['data']->list as $pillar) {
-    var_dump($pillar);
+foreach ($pillars->list as $pillar) {
+    echo $pillar->name, ' ', $pillar->rank, PHP_EOL;
 }
 ```
 
-### ABI Encoding/Decoding
-Create a new instance of a `$contract` to access the encode and decode methods:
-```php
-// pick a contract to work with
-$contract = new \DigitalSloth\ZnnPhp\Abi\Contracts\Accelerator();
+## Documentation
 
-$result = $contract->encode('CreateProject', ["Test", "Test", "Test.com", 1000000000, 10000000000]);
-$result = base64_encode($result); // d8BEtgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7msoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlQL5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFRlc3QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARUZXN0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIVGVzdC5jb20AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+- **[Examples](./docs/examples.md)**: reading data, sending, receiving, fusing plasma, and polling, plus the runnable scripts in `examples/`.
+- **[API Overview](./docs/api-overview.md)**: client setup, every provider method, raw JSON-RPC calls, errors, and contract builders.
+- **[Wallet Management](./docs/wallet.md)**: key stores, key pairs, and keyfiles.
+- **[Proof of Work](./docs/proof-of-work.md)**: when proof of work runs, its cost, and external PoW providers.
+- **[ABI](./docs/abi.md)**: encoding and decoding embedded-contract calls.
+- **[Upgrading from 1.x](./docs/upgrading.md)**: breaking changes in 2.0.
 
+## Requirements
 
-$result = $contract->decode('CreateProject', base64_decode('d8BEtgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA7msoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlQL5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFRlc3QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAARUZXN0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIVGVzdC5jb20AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA='));
-var_dump($result); // ["Test","Test","Test.com","1000000000","10000000000"]
+PHP 8.2 or later with `ext-sodium`, `ext-openssl`, `ext-json`, and `ext-mbstring`.
+
+## Running tests
+
 ```
+composer install
+vendor/bin/phpunit
+```
+
+The suite runs offline.

@@ -1,0 +1,15 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "id": "84367b2fffd92d6ef0d319c3d6c167de780bdeb9fe3526f5801ca065089fd092",
+    "timeLocked": "z1qq2yffdgmrtcr8acqt0jmf77l9ge8dawua6fd6",
+    "hashLocked": "z1qr3xxhly8jwhrfd5n85vv247g78edvpzzglyph",
+    "tokenStandard": "zts1hz3ys62vnc8tdajnwrz6pp",
+    "amount": "10000",
+    "expirationTime": 1789003357,
+    "hashType": 1,
+    "keyMaxSize": 32,
+    "hashLock": "H9js71eC2kE7KaqJiG7aUk+/aXsr3+pjFcd5t9KyuxA="
+  }
+}
