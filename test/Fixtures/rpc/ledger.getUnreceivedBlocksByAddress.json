@@ -1,0 +1,104 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "list": [
+      {
+        "version": 1,
+        "chainIdentifier": 1,
+        "blockType": 2,
+        "hash": "4f8966a690d03b825d9c9ee888b2ed246499a6ba9649cbdf7381c5c05cb22041",
+        "previousHash": "202e51bf8b11a963466be997af1e61a9d4a156c4dc964dc0144ac18c8d865962",
+        "height": 100,
+        "momentumAcknowledged": {
+          "hash": "6ebbe7a0c474bb4a29a409f9f7b3ab72ce1fa533781aad584f72ebf7415fd168",
+          "height": 14148209
+        },
+        "address": "z1qr3xxhly8jwhrfd5n85vv247g78edvpzzglyph",
+        "toAddress": "z1qp930kvkrpreke27mqf9nvedpn0cfd5f6qmr8y",
+        "amount": "1",
+        "tokenStandard": "zts1nrvf92dp6dg894g20glyph",
+        "fromBlockHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "descendantBlocks": [],
+        "data": "",
+        "fusedPlasma": 21000,
+        "difficulty": 0,
+        "nonce": "0000000000000000",
+        "basePlasma": 21000,
+        "usedPlasma": 21000,
+        "changesHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "publicKey": "VBjEJYNprtfxSN3m2aMX4EaLTsIubRltg+v96a3afnk=",
+        "signature": "T1onocRVxUNw1lvuzzxuJyeF4nJwWuLo+a1yl28+dt2/kbbXT4ski9u/xzfaFcBEkbQH+xrpqc8Iny7yhfDBBg==",
+        "token": {
+          "name": "GLYPH",
+          "symbol": "GLYPH",
+          "domain": "zenoglyphs.zenon.foo",
+          "totalSupply": "709632",
+          "decimals": 0,
+          "owner": "z1qrh0jqefmeuvr34dltkwyrthm9ef4n9zzglyph",
+          "tokenStandard": "zts1nrvf92dp6dg894g20glyph",
+          "maxSupply": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "confirmationDetail": {
+          "numConfirmations": 223922,
+          "momentumHeight": 14148211,
+          "momentumHash": "c4d6e83bed819a0b3723cb3165a7e2679cf817534d2dd8f5f917bfdf90de8ae6",
+          "momentumTimestamp": 1788924320
+        },
+        "pairedAccountBlock": null
+      },
+      {
+        "version": 1,
+        "chainIdentifier": 1,
+        "blockType": 2,
+        "hash": "90463f4559b9a22e31ecc685df36f47a7a078eff65b14a65db56a51c3e9b576f",
+        "previousHash": "e4de110ecc585cb27a12b789592fb4803cad0660945e83c960ce4f448870b493",
+        "height": 2332,
+        "momentumAcknowledged": {
+          "hash": "dc2c1f38cd7b45d036cb82f8a3f01ba4ecc1f8c3c9a4b0485e18a5117080b845",
+          "height": 5044083
+        },
+        "address": "z1qz8q0x3rs36z2kw8eltf8r323hlcn64jnujkuz",
+        "toAddress": "z1qp930kvkrpreke27mqf9nvedpn0cfd5f6qmr8y",
+        "amount": "1000",
+        "tokenStandard": "zts1hz3ys62vnc8tdajnwrz6pp",
+        "fromBlockHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "descendantBlocks": [],
+        "data": "",
+        "fusedPlasma": 21000,
+        "difficulty": 0,
+        "nonce": "0000000000000000",
+        "basePlasma": 21000,
+        "usedPlasma": 21000,
+        "changesHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "publicKey": "KN9QLn/FpPmE4ceOLtaoq5+8IB+32B2A3gbqcmiFDtM=",
+        "signature": "16hfK3x5JFYHRPQFem28KAcKG1KSO74WYDU/Kmqq6MvB0/VcERsSJjE38CRs09RfxQ6iKHvMXOb5vb9PI0kKDQ==",
+        "token": {
+          "name": "PlasmaPoints",
+          "symbol": "PP",
+          "domain": "zenon.network",
+          "totalSupply": "13321356",
+          "decimals": 0,
+          "owner": "z1qrfs5fygp0r24vjz4p8z5axzwp7mwf2eftnak0",
+          "tokenStandard": "zts1hz3ys62vnc8tdajnwrz6pp",
+          "maxSupply": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "confirmationDetail": {
+          "numConfirmations": 9328045,
+          "momentumHeight": 5044088,
+          "momentumHash": "bd10e05070d077103d59eb897ab19090071f2f85aa0302d8f876f85e578c89ad",
+          "momentumTimestamp": 1691041320
+        },
+        "pairedAccountBlock": null
+      }
+    ],
+    "count": 2,
+    "more": false
+  }
+}

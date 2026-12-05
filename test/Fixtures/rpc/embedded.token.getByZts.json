@@ -1,0 +1,17 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "name": "Apu_Apustaja",
+    "symbol": "APU",
+    "domain": "apu.xyz",
+    "totalSupply": "420690000000000000000000000000",
+    "decimals": 18,
+    "owner": "z1qr2qpnknmehvz59xenjd8gd92dv5c4y5svhkzn",
+    "tokenStandard": "zts1p3k9353n3zt6kz4250ffmd",
+    "maxSupply": "420690000000000000000000000000",
+    "isBurnable": false,
+    "isMintable": false,
+    "isUtility": false
+  }
+}

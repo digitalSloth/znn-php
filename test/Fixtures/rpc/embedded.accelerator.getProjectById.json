@@ -1,0 +1,89 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "id": "f86c185058d7ed83bc959b57db335f7b3b5f4ed752293a5e7714654a74a82260",
+    "owner": "z1qpp32t3uctrelxpwdq9wrz8avh0njpsvcy8ewc",
+    "name": "unikernel-z",
+    "description": "the zenon unikernel",
+    "url": "https://github.com/EovE7Kj/unikernel-z",
+    "znnFundsNeeded": "500000000000",
+    "qsrFundsNeeded": "5000000000000",
+    "creationTimestamp": 1712837910,
+    "lastUpdateTimestamp": 1726694140,
+    "status": 4,
+    "phaseIds": [
+      "a331c580fdcfc2b985ce7900250ad72a0d787e1e078ad0d8b79ec9a21a2d5571",
+      "9716770adb54dee82b7a0d6c18c8444a27e00dc72bf81b9dc816af4274a5875d",
+      "891936d49163cc697d76343ac8a063f06cb776904d530fbc7fcd97d35a514b09"
+    ],
+    "votes": {
+      "id": "f86c185058d7ed83bc959b57db335f7b3b5f4ed752293a5e7714654a74a82260",
+      "total": 32,
+      "yes": 32,
+      "no": 0
+    },
+    "phases": [
+      {
+        "phase": {
+          "id": "a331c580fdcfc2b985ce7900250ad72a0d787e1e078ad0d8b79ec9a21a2d5571",
+          "projectID": "f86c185058d7ed83bc959b57db335f7b3b5f4ed752293a5e7714654a74a82260",
+          "name": "phase 1 : unikernel-znnd",
+          "description": "POC running znnd in unikernel ",
+          "url": "https://github.com/EovE7Kj/unikernel-z/tree/main/znnd",
+          "znnFundsNeeded": "200000000000",
+          "qsrFundsNeeded": "2000000000000",
+          "creationTimestamp": 1713821090,
+          "acceptedTimestamp": 1717055830,
+          "status": 2
+        },
+        "votes": {
+          "id": "a331c580fdcfc2b985ce7900250ad72a0d787e1e078ad0d8b79ec9a21a2d5571",
+          "total": 33,
+          "yes": 31,
+          "no": 0
+        }
+      },
+      {
+        "phase": {
+          "id": "9716770adb54dee82b7a0d6c18c8444a27e00dc72bf81b9dc816af4274a5875d",
+          "projectID": "f86c185058d7ed83bc959b57db335f7b3b5f4ed752293a5e7714654a74a82260",
+          "name": "phase 2 - analysis",
+          "description": "quantitative analysis of unikernel-znnd",
+          "url": "https://github.com/EovE7Kj/unikernel-z/tree/main/phase2",
+          "znnFundsNeeded": "100000000000",
+          "qsrFundsNeeded": "1000000000000",
+          "creationTimestamp": 1717083850,
+          "acceptedTimestamp": 1718898950,
+          "status": 2
+        },
+        "votes": {
+          "id": "9716770adb54dee82b7a0d6c18c8444a27e00dc72bf81b9dc816af4274a5875d",
+          "total": 35,
+          "yes": 35,
+          "no": 0
+        }
+      },
+      {
+        "phase": {
+          "id": "891936d49163cc697d76343ac8a063f06cb776904d530fbc7fcd97d35a514b09",
+          "projectID": "f86c185058d7ed83bc959b57db335f7b3b5f4ed752293a5e7714654a74a82260",
+          "name": "phase 3 - zApps",
+          "description": "zApp integration POC",
+          "url": "https://github.com/EovE7Kj/zApps",
+          "znnFundsNeeded": "200000000000",
+          "qsrFundsNeeded": "2000000000000",
+          "creationTimestamp": 1724715290,
+          "acceptedTimestamp": 1726694140,
+          "status": 2
+        },
+        "votes": {
+          "id": "891936d49163cc697d76343ac8a063f06cb776904d530fbc7fcd97d35a514b09",
+          "total": 32,
+          "yes": 32,
+          "no": 0
+        }
+      }
+    ]
+  }
+}

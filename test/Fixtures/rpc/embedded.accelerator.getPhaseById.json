@@ -1,0 +1,24 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "phase": {
+      "id": "a331c580fdcfc2b985ce7900250ad72a0d787e1e078ad0d8b79ec9a21a2d5571",
+      "projectID": "f86c185058d7ed83bc959b57db335f7b3b5f4ed752293a5e7714654a74a82260",
+      "name": "phase 1 : unikernel-znnd",
+      "description": "POC running znnd in unikernel ",
+      "url": "https://github.com/EovE7Kj/unikernel-z/tree/main/znnd",
+      "znnFundsNeeded": "200000000000",
+      "qsrFundsNeeded": "2000000000000",
+      "creationTimestamp": 1713821090,
+      "acceptedTimestamp": 1717055830,
+      "status": 2
+    },
+    "votes": {
+      "id": "a331c580fdcfc2b985ce7900250ad72a0d787e1e078ad0d8b79ec9a21a2d5571",
+      "total": 33,
+      "yes": 31,
+      "no": 0
+    }
+  }
+}

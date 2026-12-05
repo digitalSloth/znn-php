@@ -13,7 +13,7 @@ class KeyDerivation
     private string $seed;
     private int $offset;
 
-    public function __construct(string $path, string $seed, int $offset = self::HARDENED_OFFSET)
+    public function __construct(string $path, #[\SensitiveParameter] string $seed, int $offset = self::HARDENED_OFFSET)
     {
         if (! $this->isValidPath($path)) {
             throw new \InvalidArgumentException('Invalid derivation path');
@@ -24,7 +24,7 @@ class KeyDerivation
         $this->offset = $offset;
     }
 
-    public static function derivePath(string $path, string $seed): array
+    public static function derivePath(string $path, #[\SensitiveParameter] string $seed): array
     {
         return (new self($path, $seed))->makeKeys();
     }

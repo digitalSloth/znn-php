@@ -1,0 +1,34 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "version": 1,
+    "chainIdentifier": 1,
+    "hash": "0033c7fbc5f5c85971f3bdfb22a77abc64efc4c9c7cd83dd7414c6c0db375c84",
+    "previousHash": "df08d4646e86497202d96f031020bbde1f23b1084e584d8f00decf19369754b9",
+    "height": 14368827,
+    "timestamp": 1791422080,
+    "data": "",
+    "content": [
+      {
+        "address": "z1qp930kvkrpreke27mqf9nvedpn0cfd5f6qmr8y",
+        "hash": "ea8d4e878db03d97d5fe36518ea31159507c486aaa3c8b123866a49a4d4be609",
+        "height": 9175
+      },
+      {
+        "address": "z1qp930kvkrpreke27mqf9nvedpn0cfd5f6qmr8y",
+        "hash": "2272dd1b1984de07da620f85c9757902b700ca99f636631e9e0a18c807b98cce",
+        "height": 9176
+      },
+      {
+        "address": "z1qp930kvkrpreke27mqf9nvedpn0cfd5f6qmr8y",
+        "hash": "441ad3451512f9116a6af33274c2d67677d3694ef946b2562853cb5f932412f6",
+        "height": 9177
+      }
+    ],
+    "changesHash": "078343f9da34b3a16257dd7c5fb0e2415a69a7d14383aa8ad4171eba3a4373d3",
+    "publicKey": "bvM2PKqywPEr1PFzFyl43Tp7i8BV21KAnwwuoa8tvd8=",
+    "signature": "g114GKXr4UZ6kHZT4LUH7cY59dctAlG3PKsuqUQnnxtzSm6m6LqFEvZH1zHT7QrDzi7p+6Z8wehvfY36foDbCA==",
+    "producer": "z1qqn5vu2v56vm5zdu6vrm2820m9zs0qkvgh5sqj"
+  }
+}

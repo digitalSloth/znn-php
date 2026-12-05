@@ -1,5 +1,7 @@
 <?php
 
+require __DIR__ . '/../vendor/autoload.php';
+
 // Load the contract you want to work with
 $contract = new \DigitalSloth\ZnnPhp\Abi\Contracts\Accelerator();
 

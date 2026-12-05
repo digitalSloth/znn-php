@@ -3,7 +3,6 @@
     "description": "A PHP SDK for JSON-RPC endpoints of the zenon.network",
     "minimum-stability": "stable",
     "license": "mit",
-    "version": "1.0.0",
     "authors": [
         {
             "name": "DigitalSloth",
@@ -13,17 +12,17 @@
     "require": {
         "php": ">=8.2",
         "bitwasp/bech32": "^0.0.1",
+        "ext-openssl": "*",
         "ext-json": "*",
         "ext-mbstring": "*",
         "ext-sodium": "*",
         "furqansiddiqui/bip39-mnemonic-php": "^0.1.7",
         "guzzlehttp/guzzle": "^7.0",
-        "phpseclib/phpseclib": "^3.0",
-        "simplito/elliptic-php": "^1.0"
+        "phpseclib/phpseclib": "^3.0"
     },
     "require-dev": {
         "roave/security-advisories": "dev-latest",
-        "phpunit/phpunit": "^8.0"
+        "phpunit/phpunit": "^11.5"
     },
     "autoload": {
         "psr-4": {

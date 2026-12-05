@@ -1,0 +1,29 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "numPeers": 16,
+    "peers": [
+      {
+        "publicKey": "862a12655a483ed8be740c312acb3b8a46fd227d904ada661c3df3cf5b552a2073dfb56e107ffeb568061d64b33818dbdfd239b3d6a043fcc09aa7d9fc70f8ca",
+        "ip": "192.0.2.1",
+        "name": "v0.0.8 znn-node"
+      },
+      {
+        "publicKey": "409f530de8f31d5502fca3fa44942825dd06536420b1c5f496e58fe5b9b8ef202c4a5eba71fa663c77d06df3c8b8665f484d11d0ecf8ffbba11ca9991ef5f8d8",
+        "ip": "198.51.100.1",
+        "name": "v0.0.8 znn-node"
+      },
+      {
+        "publicKey": "20c09d206338a4a88bf82f6b9256001926525ea9163e04513999dad44d5dc41dab3c84652bd40fb105ca154c54d0b4ec6c266b5fe6c8d71e00fcc83b4c4e5d8e",
+        "ip": "203.0.113.1",
+        "name": "v0.0.8 znn-node"
+      }
+    ],
+    "self": {
+      "publicKey": "34ebe84d2f9be4264f1384c132802846289d62f021f23667325772a464eee2b3f688892f3d011b0e6a55c932b54c45bb1b77c4311fbae229d33f7860663d8bd3",
+      "ip": "127.0.0.1",
+      "name": "*self*"
+    }
+  }
+}

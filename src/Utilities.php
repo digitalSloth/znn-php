@@ -5,10 +5,8 @@ namespace DigitalSloth\ZnnPhp;
 use DigitalSloth\ZnnPhp\Model\Primitives\Address;
 use DigitalSloth\ZnnPhp\Model\Primitives\Hash;
 use DigitalSloth\ZnnPhp\Model\Primitives\TokenStandard;
-use Elliptic\EdDSA;
 use InvalidArgumentException;
 use phpseclib3\Math\BigInteger as BigNumber;
-use function BitWasp\Bech32\convertBits;
 
 class Utilities
 {
@@ -19,12 +17,7 @@ class Utilities
      */
     public static function addressFromPublicKey(string $publicKey): bool|string
     {
-        $publicKey = self::hexToBin($publicKey);
-        $hash = Hash::digest($publicKey);
-        $data = [0, ...$hash->core];
-        $digest = array_slice($data, 0, 20);
-        $bech32 = convertBits($digest, count($digest), 8, 5);
-        return (new Address($bech32))->toString();
+        return Address::fromPublicKey(self::hexToBin($publicKey))->toString();
     }
 
     /**
@@ -33,11 +26,7 @@ class Utilities
      */
     public static function ztsFromHash(string $inputHash): bool|string
     {
-        $data = self::hexToBin($inputHash);
-        $hash = Hash::digest($data);
-        $data = array_slice($hash->core, 0, 10);
-        $bech32 = convertBits($data, count($data), 8, 5);
-        return (new TokenStandard($bech32))->toString();
+        return TokenStandard::fromCore(substr(Hash::digest(self::hexToBin($inputHash))->core, 0, 10))->toString();
     }
 
     /**
@@ -46,12 +35,17 @@ class Utilities
      */
     public static function verifySignedMessage(string $publicKey, string $message, string $signature): bool
     {
+        if (! preg_match('/^([0-9a-fA-F]{2})+\z/', $publicKey) || ! preg_match('/^([0-9a-fA-F]{2})+\z/', $signature)) {
+            return false;
+        }
+
         try {
-            $ec = new EdDSA('ed25519');
-            $key = $ec->keyFromPublic($publicKey);
-            $message = bin2hex(mb_convert_encoding($message, 'UTF-8'));
-            return $key->verify($message, $signature);
-        } catch (\Exception $exception) {
+            return sodium_crypto_sign_verify_detached(
+                hex2bin($signature),
+                mb_convert_encoding($message, 'UTF-8'),
+                hex2bin($publicKey)
+            );
+        } catch (\SodiumException) {
             return false;
         }
     }
@@ -73,6 +67,7 @@ class Utilities
             'Pillar' => Abi\Contracts\Pillar::class,
             'Plasma' => Abi\Contracts\Plasma::class,
             'Sentinel' => Abi\Contracts\Sentinel::class,
+            'Spork' => Abi\Contracts\Spork::class,
             'Stake' => Abi\Contracts\Stake::class,
             'Swap' => Abi\Contracts\Swap::class,
             'Token' => Abi\Contracts\Token::class,

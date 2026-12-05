@@ -1,0 +1,22 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "qsrAmount": "236000000000",
+    "count": 34,
+    "list": [
+      {
+        "qsrAmount": "12000000000",
+        "beneficiary": "z1qp972aed9levp34gwn32xw24j2evsmcmu6knx0",
+        "expirationHeight": 12576756,
+        "id": "62221e8699a67b2b9f39929adc646b93e035819e9410ca25d091659b83e5ca4e"
+      },
+      {
+        "qsrAmount": "2000000000",
+        "beneficiary": "z1qqap5r6q83kf2p0v878artnetlsac89s9vstrk",
+        "expirationHeight": 12576788,
+        "id": "01941115749a6aeeadad7b14dc0570dc29b62968cf5541ee248cbbf789a69b3f"
+      }
+    ]
+  }
+}

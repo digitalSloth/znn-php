@@ -2,6 +2,7 @@
 
 namespace DigitalSloth\ZnnPhp\Abi\Types;
 
+use BitWasp\Bech32\Exception\Bech32Exception;
 use DigitalSloth\ZnnPhp\Utilities;
 use function BitWasp\Bech32\convertBits;
 use function BitWasp\Bech32\decode;
@@ -35,8 +36,9 @@ class Address extends Integer
      * to do: iban
      *
      * @param mixed $value
-     * @param string $name
+     * @param array $abiType
      * @return string
+     * @throws Bech32Exception
      */
     public function inputFormat(mixed $value, array $abiType): string
     {
@@ -53,8 +55,9 @@ class Address extends Integer
      * outputFormat
      *
      * @param mixed $value
-     * @param string $name
+     * @param array $abiType
      * @return string
+     * @throws Bech32Exception
      */
     public function outputFormat(mixed $value, array $abiType): string
     {

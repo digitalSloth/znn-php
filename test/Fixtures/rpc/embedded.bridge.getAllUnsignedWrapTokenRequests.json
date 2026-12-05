@@ -1,0 +1,61 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 3,
+    "list": [
+      {
+        "networkClass": 2,
+        "chainId": 1,
+        "id": "7dae6f61449e85863f2a89a8d111a761b4bfc0c949a863a09e479e57c1d3e23c",
+        "toAddress": "0x5420d7e50736c96fc21b5f1306b428062605300c",
+        "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
+        "tokenAddress": "0x96546afe4a21515a3a30cd3fd64a70eb478dc174",
+        "amount": "542536025490",
+        "fee": "16276080764",
+        "signature": "",
+        "creationMomentumHeight": 14110847,
+        "token": {
+          "name": "QSR",
+          "symbol": "QSR",
+          "domain": "zenon.network",
+          "totalSupply": "3126896006153552",
+          "decimals": 8,
+          "owner": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+          "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
+          "maxSupply": "9007199254740991",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "confirmationsToFinality": 0
+      },
+      {
+        "networkClass": 2,
+        "chainId": 1,
+        "id": "c31e1ad43628befa41cd93f299b82c7e7a8cfb0b1f708115ea4facdd678075fc",
+        "toAddress": "0xdfa5d3f94b1c8c22bd9b668b3f0801d74f9d7c1d",
+        "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
+        "tokenAddress": "0x96546afe4a21515a3a30cd3fd64a70eb478dc174",
+        "amount": "100000000000",
+        "fee": "3000000000",
+        "signature": "",
+        "creationMomentumHeight": 14154474,
+        "token": {
+          "name": "QSR",
+          "symbol": "QSR",
+          "domain": "zenon.network",
+          "totalSupply": "3126896006153552",
+          "decimals": 8,
+          "owner": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+          "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
+          "maxSupply": "9007199254740991",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "confirmationsToFinality": 0
+      }
+    ]
+  }
+}

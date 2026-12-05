@@ -1,0 +1,27 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 1778,
+    "list": [
+      {
+        "name": "DeeZNNutz.com",
+        "epoch": 1777,
+        "giveBlockRewardPercentage": 69,
+        "giveDelegateRewardPercentage": 100,
+        "producedBlockNum": 163,
+        "expectedBlockNum": 164,
+        "weight": "38230879846670"
+      },
+      {
+        "name": "DeeZNNutz.com",
+        "epoch": 1776,
+        "giveBlockRewardPercentage": 69,
+        "giveDelegateRewardPercentage": 100,
+        "producedBlockNum": 171,
+        "expectedBlockNum": 171,
+        "weight": "38216521007350"
+      }
+    ]
+  }
+}

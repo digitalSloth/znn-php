@@ -1,0 +1,15 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "administrator": "z1qr9vtwsfr2n0nsxl2nfh6l5esqjh2wfj85cfq9",
+    "compressedTssECDSAPubKey": "Ah+UOuLxcWVIoON3ww7f5yRwjUsUdjy9xTrM6TeqVyGn",
+    "decompressedTssECDSAPubKey": "BB+UOuLxcWVIoON3ww7f5yRwjUsUdjy9xTrM6TeqVyGnBtCLRba7zruoOzGhqqnQGaGajwAvQO3Czm6tcZlNW84=",
+    "allowKeyGen": false,
+    "halted": false,
+    "unhaltedAt": 10222137,
+    "unhaltDurationInMomentums": 2160,
+    "tssNonce": 7,
+    "metadata": "{\"partyTimeout\":90,\"keyGenTimeout\":600,\"keySignTimeout\":280,\"preParamTimeout\":600,\"keyGenVersion\":\"0.13.0\",\"affiliateProgram\":{\"networks\":{\"1\":{\"startingHeight\":17678862,\"ZNN\":true,\"QSR\":true,\"wZNN\":true,\"wQSR\":true}}},\"signCeremonyPoolSize\":55,\"resignState\":{\"active\":false,\"networkClass\":2,\"chainId\":1}}"
+  }
+}

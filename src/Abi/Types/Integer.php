@@ -50,6 +50,7 @@ class Integer extends AbiType implements TypeInterface
      */
     public function outputFormat(mixed $value, array $abiType): string
     {
+        $value = mb_substr($value, 0, 64);
         $match = [];
 
         if (preg_match('/^[0]+([a-f0-9]+)$/', $value, $match) === 1) {

@@ -1,0 +1,27 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "totalAmount": "838520083061",
+    "totalWeightedAmount": "1140817078312",
+    "count": 7,
+    "list": [
+      {
+        "amount": "200000000000",
+        "weightedAmount": "220000000000",
+        "startTimestamp": 1782986260,
+        "expirationTimestamp": 1788170260,
+        "address": "z1qqf8urvszzlckksz4m4e2skklkrdxcdkzy807k",
+        "id": "5cd72322cf7f871e90d4efeb562dc357c72f55a7218dd93ceef89843f6f9ac8c"
+      },
+      {
+        "amount": "70000000000",
+        "weightedAmount": "77000000000",
+        "startTimestamp": 1784215470,
+        "expirationTimestamp": 1789399470,
+        "address": "z1qqf8urvszzlckksz4m4e2skklkrdxcdkzy807k",
+        "id": "e66e318343326a0f6a5f655876ae98b024e2a418c9ca6473da37a7b12a805a1e"
+      }
+    ]
+  }
+}

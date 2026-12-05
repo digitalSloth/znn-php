@@ -149,6 +149,10 @@ class Abi
             }
         }
 
+        if ($this->checkMethodName($methodName) && $this->getParameterTypes($methodName) === '') {
+            return Utilities::hexToBin($signature);
+        }
+
         return null;
     }
 

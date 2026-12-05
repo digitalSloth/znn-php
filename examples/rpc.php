@@ -1,14 +1,22 @@
 <?php
 
-$znn = new \DigitalSloth\ZnnPhp\Zenon('127.0.0.1:35997');
+require __DIR__ . '/../vendor/autoload.php';
 
-$results = $znn->pillar->getQsrRegistrationCost();
-$results = $znn->pillar->checkNameAvailability('test');
-$results = $znn->pillar->getAll();
-$results = $znn->pillar->getByOwner('address');
-$results = $znn->pillar->getByName('name');
-$results = $znn->pillar->getDelegatedPillar('address');
-$results = $znn->pillar->getDepositedQsr('address');
-$results = $znn->pillar->getUncollectedReward('address');
-$results = $znn->pillar->getFrontierRewardByPage('address', 0, 20);
-$results = $znn->pillar->getFrontierRewardByPage('address', 0, 20);
+use DigitalSloth\ZnnPhp\Model\Primitives\Address;
+use DigitalSloth\ZnnPhp\Zenon;
+
+$znn = new Zenon($argv[1] ?? 'https://node.zenonhub.io:35997');
+$a = Address::parse(Address::PILLAR);
+
+print_r($znn->pillar->getQsrRegistrationCost()->toString());
+echo "\n";
+print_r($znn->pillar->checkNameAvailability('test'));
+echo "\n";
+print_r($znn->pillar->getAll(0, 5)->toJson());
+print_r(array_map(fn ($pillar) => $pillar->toJson(), $znn->pillar->getByOwner($a)));
+print_r($znn->pillar->getByName('DeeZNNutz.com')?->toJson());
+print_r($znn->pillar->getDelegatedPillar($a)?->toJson());
+print_r($znn->pillar->getDepositedQsr($a)->toString());
+echo "\n";
+print_r($znn->pillar->getUncollectedReward($a)->toJson());
+print_r($znn->pillar->getFrontierRewardByPage($a, 0, 20)->toJson());

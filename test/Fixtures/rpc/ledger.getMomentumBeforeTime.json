@@ -1,0 +1,18 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "version": 1,
+    "chainIdentifier": 1,
+    "hash": "d6319435d3ab65be90abcacd23c750d5b40ab49630a45198010a9455e69b2c7f",
+    "previousHash": "afcc5e80488b9e0682099bdd115118e20e9aa588e4a187e4faef5cd81eecb0fa",
+    "height": 14372040,
+    "timestamp": 1791458990,
+    "data": "",
+    "content": [],
+    "changesHash": "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a",
+    "publicKey": "xvQM77Sw3WOxrB8d0LlOCkmeMZwngiUvbOGafZf4ZQE=",
+    "signature": "FbhWEC/9Ho5oe8vxwx4zW/OdDWWfgHpcLezkU5TD9ywcN+TXiu460umWRWonRwovLK6OLKzGl5FnMtjXOrKUCg==",
+    "producer": "z1qrrk53969yt6npcr69lmxftruj38aseuu0lmjq"
+  }
+}

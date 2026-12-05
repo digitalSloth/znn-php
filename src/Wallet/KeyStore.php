@@ -4,25 +4,24 @@ namespace DigitalSloth\ZnnPhp\Wallet;
 
 use DigitalSloth\ZnnPhp\Model\Primitives\Address;
 use DigitalSloth\ZnnPhp\Utilities;
-use Elliptic\EdDSA;
 use FurqanSiddiqui\BIP39\BIP39;
 
 class KeyStore
 {
-    public string $entropy;
-    public string $seed;
+    private string $entropy;
+    private string $seed;
     public Address $baseAddress;
 
     public function __construct(
-        public string $mnemonic
+        #[\SensitiveParameter] private string $mnemonic
     ) {
         $mnemonicGenerator = BIP39::Words($this->mnemonic);
         $this->entropy = $mnemonicGenerator->entropy;
         $this->seed = Utilities::toHex(BIP39::Entropy($this->entropy)->generateSeed());
-        $this->baseAddress = $this->getKeyPair()->address;
+        $this->baseAddress = $this->getKeyPair()->getAddress();
     }
 
-    public static function fromMnemonic(string $mnemonic): KeyStore
+    public static function fromMnemonic(#[\SensitiveParameter] string $mnemonic): KeyStore
     {
         return new KeyStore($mnemonic);
     }
@@ -40,12 +39,20 @@ class KeyStore
         return self::fromEntropy($random);
     }
 
+    public function getMnemonic(): string
+    {
+        return $this->mnemonic;
+    }
+
+    public function getEntropy(): string
+    {
+        return $this->entropy;
+    }
+
     public function getKeyPair(int $index = 0): KeyPair
     {
         $derivationPath = "m/44'/73404'/{$index}'";
         $derivation = KeyDerivation::derivePath($derivationPath, $this->seed);
-        $key = Utilities::toHex($derivation['key']);
-
-        return KeyPair::fromPrivateKey($key);
+        return KeyPair::fromPrivateKey($derivation['key']);
     }
 }

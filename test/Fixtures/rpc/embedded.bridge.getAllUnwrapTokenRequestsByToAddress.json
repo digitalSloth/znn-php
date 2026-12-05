@@ -1,0 +1,65 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 16,
+    "list": [
+      {
+        "registrationMomentumHeight": 11939746,
+        "networkClass": 2,
+        "chainId": 1,
+        "transactionHash": "fb6cebd3c06760141857c5b9db60b3f21c49efddda67cd9fb95f9c1badf42bd1",
+        "logIndex": 4000000159,
+        "toAddress": "z1qp53j4f49te2ydtepjg9wkpxjp62k3qy4mgdwg",
+        "tokenAddress": "0xb2e96a63479c2edd2fd62b382c89d5ca79f572d3",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "amount": "17979800350",
+        "signature": "6W/bUN4DRGeiQPuHI2oV1X5KH5/q8yFzHQ/91VzLVmgLz/VKBCT7+BdQOMkGi47NEVAhGfmu/vOw+7P4xJJ0gwA=",
+        "redeemed": 1,
+        "revoked": 0,
+        "token": {
+          "name": "ZNN",
+          "symbol": "ZNN",
+          "domain": "zenon.network",
+          "totalSupply": "1381715622680324",
+          "decimals": 8,
+          "owner": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+          "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+          "maxSupply": "9007199254740991",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "redeemableIn": 0
+      },
+      {
+        "registrationMomentumHeight": 11939741,
+        "networkClass": 2,
+        "chainId": 1,
+        "transactionHash": "fb6cebd3c06760141857c5b9db60b3f21c49efddda67cd9fb95f9c1badf42bd1",
+        "logIndex": 159,
+        "toAddress": "z1qp53j4f49te2ydtepjg9wkpxjp62k3qy4mgdwg",
+        "tokenAddress": "0xb2e96a63479c2edd2fd62b382c89d5ca79f572d3",
+        "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+        "amount": "907979917724",
+        "signature": "EQGXqP8zEBSSb6fAzZn+r2K3WW5zQtVB0apV1inO4K8DHOOKla2RJ4+pLFFj8MuJ9NOpXDOL1idbAgW/wzM5QAA=",
+        "redeemed": 1,
+        "revoked": 0,
+        "token": {
+          "name": "ZNN",
+          "symbol": "ZNN",
+          "domain": "zenon.network",
+          "totalSupply": "1381715622680324",
+          "decimals": 8,
+          "owner": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+          "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+          "maxSupply": "9007199254740991",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "redeemableIn": 0
+      }
+    ]
+  }
+}

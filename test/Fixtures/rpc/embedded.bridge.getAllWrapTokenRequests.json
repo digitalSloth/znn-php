@@ -1,0 +1,61 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 2115,
+    "list": [
+      {
+        "networkClass": 2,
+        "chainId": 1,
+        "id": "e3ed187a8f0594dbf73114b9ee5ce660f46ab4b99fac5edfdeef03d831b61ff2",
+        "toAddress": "0xbe090c3788bc0383165cf92283df919308901c87",
+        "tokenStandard": "zts17d6yr02kh0r9qr566p7tg6",
+        "tokenAddress": "0xdac866a3796f85cb84a914d98faec052e3b5596d",
+        "amount": "69648350815046",
+        "fee": "0",
+        "signature": "",
+        "creationMomentumHeight": 14260303,
+        "token": {
+          "name": "wZNN-wETH-LP-ETH",
+          "symbol": "ZNNETHLP",
+          "domain": "zenon.network",
+          "totalSupply": "17472365812353673",
+          "decimals": 18,
+          "owner": "z1qxemdeddedxdrydgexxxxxxxxxxxxxxxmqgr0d",
+          "tokenStandard": "zts17d6yr02kh0r9qr566p7tg6",
+          "maxSupply": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "confirmationsToFinality": 0
+      },
+      {
+        "networkClass": 2,
+        "chainId": 1,
+        "id": "c31e1ad43628befa41cd93f299b82c7e7a8cfb0b1f708115ea4facdd678075fc",
+        "toAddress": "0xdfa5d3f94b1c8c22bd9b668b3f0801d74f9d7c1d",
+        "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
+        "tokenAddress": "0x96546afe4a21515a3a30cd3fd64a70eb478dc174",
+        "amount": "100000000000",
+        "fee": "3000000000",
+        "signature": "",
+        "creationMomentumHeight": 14154474,
+        "token": {
+          "name": "QSR",
+          "symbol": "QSR",
+          "domain": "zenon.network",
+          "totalSupply": "3126896006153552",
+          "decimals": 8,
+          "owner": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+          "tokenStandard": "zts1qsrxxxxxxxxxxxxxmrhjll",
+          "maxSupply": "9007199254740991",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "confirmationsToFinality": 0
+      }
+    ]
+  }
+}

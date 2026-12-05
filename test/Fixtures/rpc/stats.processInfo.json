@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "version": "v0.0.8",
+    "commit": ""
+  }
+}

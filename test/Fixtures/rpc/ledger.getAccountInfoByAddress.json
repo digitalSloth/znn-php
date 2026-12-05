@@ -1,0 +1,58 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "address": "z1qzlaadsmar8pm0rdfwkctvxc8n2g5gaadxvmqj",
+    "accountHeight": 332,
+    "balanceInfoMap": {
+      "zts1hz3ys62vnc8tdajnwrz6pp": {
+        "token": {
+          "name": "PlasmaPoints",
+          "symbol": "PP",
+          "domain": "zenon.network",
+          "totalSupply": "13321356",
+          "decimals": 0,
+          "owner": "z1qrfs5fygp0r24vjz4p8z5axzwp7mwf2eftnak0",
+          "tokenStandard": "zts1hz3ys62vnc8tdajnwrz6pp",
+          "maxSupply": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "balance": "1000"
+      },
+      "zts1nrvf92dp6dg894g20glyph": {
+        "token": {
+          "name": "GLYPH",
+          "symbol": "GLYPH",
+          "domain": "zenoglyphs.zenon.foo",
+          "totalSupply": "709632",
+          "decimals": 0,
+          "owner": "z1qrh0jqefmeuvr34dltkwyrthm9ef4n9zzglyph",
+          "tokenStandard": "zts1nrvf92dp6dg894g20glyph",
+          "maxSupply": "57896044618658097711785492504343953926634992332820282019728792003956564819967",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "balance": "1"
+      },
+      "zts1znnxxxxxxxxxxxxx9z4ulx": {
+        "token": {
+          "name": "ZNN",
+          "symbol": "ZNN",
+          "domain": "zenon.network",
+          "totalSupply": "1381715622680324",
+          "decimals": 8,
+          "owner": "z1qxemdeddedxt0kenxxxxxxxxxxxxxxxxh9amk0",
+          "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+          "maxSupply": "9007199254740991",
+          "isBurnable": true,
+          "isMintable": true,
+          "isUtility": true
+        },
+        "balance": "0"
+      }
+    }
+  }
+}

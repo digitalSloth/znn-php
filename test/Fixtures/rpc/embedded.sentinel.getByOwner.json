@@ -1,0 +1,11 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "owner": "z1qp78nml2gtc9zxmgfv7pjegm4s6fjnhm2thnuv",
+    "registrationTimestamp": 1641153030,
+    "isRevocable": true,
+    "revokeCooldown": 28470,
+    "active": true
+  }
+}

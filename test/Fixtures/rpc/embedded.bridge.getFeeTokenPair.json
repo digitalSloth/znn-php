@@ -1,0 +1,8 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tokenStandard": "zts1znnxxxxxxxxxxxxx9z4ulx",
+    "accumulatedFee": "11348264912994"
+  }
+}

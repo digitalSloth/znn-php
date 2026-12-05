@@ -1,0 +1,24 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 3,
+    "list": [
+      {
+        "MethodName": "NominateGuardians",
+        "ParamsHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "ChallengeStartHeight": 4282563
+      },
+      {
+        "MethodName": "ChangeTssECDSAPubKey",
+        "ParamsHash": "53f7e11a1fc53c5b325ced8604bcf8fc16ae924a5fcbe8e3a6bf2a4519cee462",
+        "ChallengeStartHeight": 13259969
+      },
+      {
+        "MethodName": "SetTokenPair",
+        "ParamsHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "ChallengeStartHeight": 9722250
+      }
+    ]
+  }
+}

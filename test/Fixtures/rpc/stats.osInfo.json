@@ -1,0 +1,15 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "os": "linux",
+    "platform": "example",
+    "platformFamily": "example",
+    "platformVersion": "1.0",
+    "kernelVersion": "1.0.0-example",
+    "memoryTotal": 8323002368,
+    "memoryFree": 6742532096,
+    "numCPU": 2,
+    "numGoroutine": 109
+  }
+}

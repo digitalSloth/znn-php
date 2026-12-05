@@ -1,0 +1,35 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "count": 330,
+    "list": [
+      {
+        "name": "Jenkem",
+        "symbol": "JENKM",
+        "domain": "jenkem.neocities.org",
+        "totalSupply": "100000010000000",
+        "decimals": 7,
+        "owner": "z1qqfmq2kyk2ns4ua9czzrg4z4spcj3q2nx6slth",
+        "tokenStandard": "zts1qqp9ng6eqy7gzgpak0wya9",
+        "maxSupply": "9223372036854775807",
+        "isBurnable": false,
+        "isMintable": true,
+        "isUtility": false
+      },
+      {
+        "name": "A",
+        "symbol": "A",
+        "domain": "First.com",
+        "totalSupply": "100000000000",
+        "decimals": 5,
+        "owner": "z1qpt8hlnp6hzlryc676er94wy2dqwmtwrvl9c3a",
+        "tokenStandard": "zts1qq3aysggc0t4e07t23x6h0",
+        "maxSupply": "100000000000",
+        "isBurnable": false,
+        "isMintable": false,
+        "isUtility": true
+      }
+    ]
+  }
+}

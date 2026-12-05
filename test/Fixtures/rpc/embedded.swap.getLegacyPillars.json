@@ -1,0 +1,18 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": [
+    {
+      "keyIdHash": "01e209fc055989dbcc2b31f28aac892a0d1f4dd3f6dfb5921835537d0e11fbb1",
+      "numPillars": 1
+    },
+    {
+      "keyIdHash": "101c59e7e59e1a3febcb7e2d00c0115eee6d927fc323e64dcc651cf925038782",
+      "numPillars": 1
+    },
+    {
+      "keyIdHash": "12f5d0cc610ff3d519e81267a230872d544cae19c89756480e1c27743fda53fc",
+      "numPillars": 1
+    }
+  ]
+}

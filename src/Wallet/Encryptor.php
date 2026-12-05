@@ -4,6 +4,10 @@ namespace DigitalSloth\ZnnPhp\Wallet;
 
 class Encryptor
 {
+    private const AAD = 'zenon';
+    private const TAG_LENGTH = 16;
+    private const NONCE_LENGTH = 12;
+
     public function __construct(
         protected readonly string $key,
         protected readonly string $cipher
@@ -14,34 +18,58 @@ class Encryptor
         return new Encryptor($key, $cipher);
     }
 
-    public function encrypt(string $value)
+    public function encrypt(string $value): array
     {
-        // TODO - adapt the following js
+        // Generate random nonce (IV)
+        $nonce = random_bytes(self::NONCE_LENGTH);
 
-//        const nonce = new Buffer.from(crypto.randomBytes(12), 'utf8');
-//        const cipher = crypto.createCipheriv(ALGO, key, nonce);
-//        cipher.setAAD(new Buffer.from("zenon", 'utf8'))
-//
-//        let enc = cipher.update(str, 'utf8', 'hex');
-//        enc += cipher.final('hex');
-//        enc += cipher.getAuthTag().toString('hex')
-//        return [enc, nonce];
+        // Initialize encryption
+        $tag = '';
+        $ciphertext = openssl_encrypt(
+            $value,
+            $this->cipher,
+            $this->key,
+            OPENSSL_RAW_DATA,
+            $nonce,
+            $tag,
+            self::AAD,
+            self::TAG_LENGTH
+        );
+
+        if ($ciphertext === false) {
+            throw new \RuntimeException('Encryption failed: ' . openssl_error_string());
+        }
+
+        // Return encrypted data, nonce, and auth tag
+        return [
+            'data' => bin2hex($ciphertext),
+            'nonce' => bin2hex($nonce),
+            'tag' => bin2hex($tag)
+        ];
     }
 
-    public function decrypt(string $data, string $iv, string $authTag)
+    public function decrypt(string $data, string $nonce, string $authTag): string
     {
-        // TODO - adapt the following js
+        // Convert hex strings back to binary
+        $ciphertext = hex2bin($data);
+        $iv = hex2bin($nonce);
+        $tag = hex2bin($authTag);
 
-//        data = Buffer.from(encrypted.substr(0, encrypted.length - 32), 'hex'),
-//        iv = Buffer.from(aesNonce, 'hex'),
-//        authTag = Buffer.from(encrypted.substr(encrypted.length - 32, 32), 'hex'),
-//
-//        const decipher = crypto.createDecipheriv(ALGO, key, iv);
-//        decipher.setAAD(new Buffer.from("zenon", 'utf8'))
-//        decipher.setAuthTag(authTag);
-//
-//        let str = decipher.update(enc, undefined, 'hex');
-//        str += decipher.final('hex');
-//        return new Buffer.from(str, 'hex');
+        // Decrypt the data
+        $decrypted = openssl_decrypt(
+            $ciphertext,
+            $this->cipher,
+            $this->key,
+            OPENSSL_RAW_DATA,
+            $iv,
+            $tag,
+            self::AAD
+        );
+
+        if ($decrypted === false) {
+            throw new \RuntimeException('Decryption failed: ' . openssl_error_string());
+        }
+
+        return $decrypted;
     }
 }
